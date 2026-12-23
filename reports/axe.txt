@@ -1,0 +1,20 @@
+
+> web54-tiffany-larson-proposal@0.1.0 test:a11y
+> playwright test -g accessibility
+
+[WebServer] (node:89494) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 3 workers
+
+(node:89495) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:89497) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:89496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [webkit] › tests/site.spec.ts:22:1 › accessibility and route integrity (4.2s)
+  ✓  2 [firefox] › tests/site.spec.ts:22:1 › accessibility and route integrity (6.2s)
+  ✓  1 [chromium] › tests/site.spec.ts:22:1 › accessibility and route integrity (11.0s)
+
+  3 passed (11.8s)

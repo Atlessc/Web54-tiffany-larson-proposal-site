@@ -1,0 +1,7 @@
+# Local verification
+
+Use npm run verify for generation, inventory, lint, types, Vitest, production build, Playwright and crawler audits. Run npm run format:check and npm run test:a11y separately. Tests require free loopback ports 4164 and 4174. Test in demo mode with analytics disabled. Automated success and provider failure are intercepted. The local endpoint test uses demo mode only.
+
+See reports/verification.txt, axe.txt, build.txt, install.txt, dependencies.txt, audit-full.txt and toolchain.txt. reports/review contains Chromium captures. reports/lighthouse.json is a mobile lab run of the production homepage. Run npx lighthouse http://127.0.0.1:4154/ --chrome-flags="--headless" --output=json --output-path=reports/lighthouse.json against npm start to repeat. Index blocking affects SEO. No field INP or deployed measurements are available.
+
+The full npm audit includes transitive Cheerio and SVGO parser findings. These tools process known sources in development. Avoid arbitrary inputs and review patched releases before updating. npm proposed a breaking forced change. ESLint 9 matches Next’s bundled plugin peers but is deprecated. Recheck plugin support for ESLint 10 before upgrading.

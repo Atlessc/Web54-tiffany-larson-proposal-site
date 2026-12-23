@@ -1,0 +1,182 @@
+[
+  {
+    "path": "/social/home/og.jpg",
+    "width": 1200,
+    "height": 630,
+    "platform": "og",
+    "page": "/",
+    "alt": "Tiffany Larson | Graphic Designer & Creative Director — portfolio artwork",
+    "size": 97726,
+    "hash": "fe76042f68701eb380b9b0e1c36577c52f86eb826f4b5faf3177353aee588495"
+  },
+  {
+    "path": "/social/home/twitter.jpg",
+    "width": 1200,
+    "height": 600,
+    "platform": "twitter",
+    "page": "/",
+    "alt": "Tiffany Larson | Graphic Designer & Creative Director — portfolio artwork",
+    "size": 90925,
+    "hash": "e7b606eef8dd308af4a40db896402802e1054fa25e5035e40630577fb1facdaa"
+  },
+  {
+    "path": "/social/about/og.jpg",
+    "width": 1200,
+    "height": 630,
+    "platform": "og",
+    "page": "/about",
+    "alt": "About Tiffany Larson | Designer & Creative Director — portfolio artwork",
+    "size": 84689,
+    "hash": "7c0db47cfb786fecbb633d9fe80a7f7157e4451afcff0bf8b9578433c6ba8039"
+  },
+  {
+    "path": "/social/about/twitter.jpg",
+    "width": 1200,
+    "height": 600,
+    "platform": "twitter",
+    "page": "/about",
+    "alt": "About Tiffany Larson | Designer & Creative Director — portfolio artwork",
+    "size": 75645,
+    "hash": "14b60cb27abbb13d899faf4a1ed4d9b26e53fdc57740bca906e904e476738470"
+  },
+  {
+    "path": "/social/contact/og.jpg",
+    "width": 1200,
+    "height": 630,
+    "platform": "og",
+    "page": "/contact",
+    "alt": "Contact Tiffany Larson | Design & Creative Projects — portfolio artwork",
+    "size": 49648,
+    "hash": "2dbf3abeec36357dbd256626c978fa37ed3621fa11da9d6ccdb87c6c590d67f7"
+  },
+  {
+    "path": "/social/contact/twitter.jpg",
+    "width": 1200,
+    "height": 600,
+    "platform": "twitter",
+    "page": "/contact",
+    "alt": "Contact Tiffany Larson | Design & Creative Projects — portfolio artwork",
+    "size": 79185,
+    "hash": "8465f2a755a1f9fe0017c40c179ea97c68bd4c158a092fe3cf73ec407be88ef7"
+  },
+  {
+    "path": "/social/meximodo/og.jpg",
+    "width": 1200,
+    "height": 630,
+    "platform": "og",
+    "page": "/home/meximodo",
+    "alt": "Meximodo Restaurant Branding | Tiffany Larson — portfolio artwork",
+    "size": 133328,
+    "hash": "f134bac62efb4e22a3b34f1d1e8d29b02a96d783cf4aa0fb45edde58973caeb7"
+  },
+  {
+    "path": "/social/meximodo/twitter.jpg",
+    "width": 1200,
+    "height": 600,
+    "platform": "twitter",
+    "page": "/home/meximodo",
+    "alt": "Meximodo Restaurant Branding | Tiffany Larson — portfolio artwork",
+    "size": 71251,
+    "hash": "08d3d7584b1808762204777b7edd66960f09a40e11b5f745ef30ae8fb2ee428c"
+  },
+  {
+    "path": "/social/stonecrop/og.jpg",
+    "width": 1200,
+    "height": 630,
+    "platform": "og",
+    "page": "/home/stonecrop",
+    "alt": "Stonecrop Counseling Brand Identity | Tiffany Larson — portfolio artwork",
+    "size": 143085,
+    "hash": "b823c0d7f0ecf8b980cd3e653d954ce609f5e851601bb73889fde88af0fbee1d"
+  },
+  {
+    "path": "/social/stonecrop/twitter.jpg",
+    "width": 1200,
+    "height": 600,
+    "platform": "twitter",
+    "page": "/home/stonecrop",
+    "alt": "Stonecrop Counseling Brand Identity | Tiffany Larson — portfolio artwork",
+    "size": 63438,
+    "hash": "720aaf72807a2440c9bfcb0e3ac3e9666177e38e7d211e5fa937e4d7c6f3d186"
+  },
+  {
+    "path": "/social/stepping-stones/og.jpg",
+    "width": 1200,
+    "height": 630,
+    "platform": "og",
+    "page": "/home/stepping-stones",
+    "alt": "Stepping Stones Learning Center Branding | Tiffany Larson — portfolio artwork",
+    "size": 80836,
+    "hash": "45127ba10d371cecb99d1144d19d66394b55744b519924fa5caba3c9186cceb0"
+  },
+  {
+    "path": "/social/stepping-stones/twitter.jpg",
+    "width": 1200,
+    "height": 600,
+    "platform": "twitter",
+    "page": "/home/stepping-stones",
+    "alt": "Stepping Stones Learning Center Branding | Tiffany Larson — portfolio artwork",
+    "size": 78862,
+    "hash": "46cfb044588da9f3e49ddf5ef72f84c45d3bf798d4ae19d06649c8a7c756ca61"
+  },
+  {
+    "path": "/social/logos/og.jpg",
+    "width": 1200,
+    "height": 630,
+    "platform": "og",
+    "page": "/home/logos",
+    "alt": "Logo Design & Podcast Cover Art | Tiffany Larson — portfolio artwork",
+    "size": 113999,
+    "hash": "31940fa75f112add972ba2bccbcb8cd673d88a7b75e69d7fc109f7c201ac291f"
+  },
+  {
+    "path": "/social/logos/twitter.jpg",
+    "width": 1200,
+    "height": 600,
+    "platform": "twitter",
+    "page": "/home/logos",
+    "alt": "Logo Design & Podcast Cover Art | Tiffany Larson — portfolio artwork",
+    "size": 94922,
+    "hash": "d6ac0752f116769fa1a37a6e4654ed8502cbe0329a91b277b8b9b8c6f746b3d2"
+  },
+  {
+    "path": "/social/personal-projects/og.jpg",
+    "width": 1200,
+    "height": 630,
+    "platform": "og",
+    "page": "/home/personal-projects",
+    "alt": "Personal Design Projects & Illustration | Tiffany Larson — portfolio artwork",
+    "size": 102971,
+    "hash": "f74efd6fc6b3d5c7908b7f9eb9f65f38bd0464a66630c15b91a95f09b00cf2ab"
+  },
+  {
+    "path": "/social/personal-projects/twitter.jpg",
+    "width": 1200,
+    "height": 600,
+    "platform": "twitter",
+    "page": "/home/personal-projects",
+    "alt": "Personal Design Projects & Illustration | Tiffany Larson — portfolio artwork",
+    "size": 95148,
+    "hash": "ca8527c498d5bb0035bf3a955518314fb9191118c6f17e8cf084b06f5f6ca8ad"
+  },
+  {
+    "path": "/social/blaseball/og.jpg",
+    "width": 1200,
+    "height": 630,
+    "platform": "og",
+    "page": "/home/blaseball",
+    "alt": "Blaseball Team Logo Designs | Tiffany Larson — portfolio artwork",
+    "size": 106593,
+    "hash": "521dcd4611d8370ee67b96d02d3b820c6fd2de5b3d242c98cb45686dbfda5dbc"
+  },
+  {
+    "path": "/social/blaseball/twitter.jpg",
+    "width": 1200,
+    "height": 600,
+    "platform": "twitter",
+    "page": "/home/blaseball",
+    "alt": "Blaseball Team Logo Designs | Tiffany Larson — portfolio artwork",
+    "size": 76461,
+    "hash": "309fdec690f7313fa4906b7cf13d2e76892c79a31414974f513b700a6aaaa0a1"
+  }
+]

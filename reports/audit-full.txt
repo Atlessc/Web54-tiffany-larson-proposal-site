@@ -1,0 +1,66 @@
+# npm audit report
+
+css-what  2.0.0 - 8.0.0
+Severity: moderate
+css-what accepts and re-emits raw CSS structural delimiters in selectors (scope-escape / CSS injection in consumers) - https://github.com/advisories/GHSA-4x64-245j-54h4
+css-what: Deeply nested selectors overflow the parser call stack - https://github.com/advisories/GHSA-2xp8-p559-r942
+css-what: Serializing deeply nested selector ASTs exhausts the call stack - https://github.com/advisories/GHSA-9j36-46c5-8qff
+fix available via `npm audit fix --force`
+Will install svgo@3.0.3, which is a breaking change
+node_modules/css-what
+node_modules/svgo/node_modules/css-what
+  cheerio-select  >=1.0.0
+  Depends on vulnerable versions of css-select
+  Depends on vulnerable versions of css-what
+  Depends on vulnerable versions of domutils
+  node_modules/cheerio-select
+    cheerio  >=0.13.0
+    Depends on vulnerable versions of cheerio-select
+    Depends on vulnerable versions of domutils
+    Depends on vulnerable versions of htmlparser2
+    Depends on vulnerable versions of parse5
+    Depends on vulnerable versions of parse5-htmlparser2-tree-adapter
+    Depends on vulnerable versions of parse5-parser-stream
+    node_modules/cheerio
+  css-select  <=6.0.0
+  Depends on vulnerable versions of css-what
+  Depends on vulnerable versions of domutils
+  node_modules/css-select
+  node_modules/svgo/node_modules/css-select
+    svgo  >=2.0.0
+    Depends on vulnerable versions of css-select
+    Depends on vulnerable versions of css-what
+    node_modules/svgo
+
+domutils  <=4.0.2
+Severity: high
+domutils: Many nodes from deeply nested or wide documents cause excessive CPU use in removeSubsets() - https://github.com/advisories/GHSA-42h4-gpjh-8xhf
+domutils: Deeply nested documents make find() and findAll() take quadratic time - https://github.com/advisories/GHSA-qx47-vpjg-465w
+domutils: Deeply nested documents overflow the call stack during text extraction - https://github.com/advisories/GHSA-f3vc-4w2g-4762
+domutils: Deeply nested documents overflow the call stack in findOne(), existsOne() and getElementById() - https://github.com/advisories/GHSA-5pwf-qwq7-cwxj
+domutils: Comparing the positions of deeply nested nodes takes quadratic time - https://github.com/advisories/GHSA-pvqx-4ghw-x6gp
+domutils: Nested feed items multiply media objects in getFeed() - https://github.com/advisories/GHSA-67qx-9g9r-35qr
+fix available via `npm audit fix --force`
+Will install svgo@3.0.3, which is a breaking change
+node_modules/domutils
+  htmlparser2  3.4.0 - 10.1.0
+  Depends on vulnerable versions of domutils
+  node_modules/htmlparser2
+
+parse5  7.0.0 - 8.1.0
+Severity: high
+parse5: denial of service through incorrect low-surrogate pairing - https://github.com/advisories/GHSA-wp8c-jm64-5g84
+fix available via `npm audit fix --force`
+Will install cheerio@0.22.0, which is a breaking change
+node_modules/parse5
+  parse5-htmlparser2-tree-adapter  7.0.0 - 7.1.0
+  Depends on vulnerable versions of parse5
+  node_modules/parse5-htmlparser2-tree-adapter
+  parse5-parser-stream  7.0.0 - 7.1.2
+  Depends on vulnerable versions of parse5
+  node_modules/parse5-parser-stream
+
+10 vulnerabilities (2 moderate, 8 high)
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force

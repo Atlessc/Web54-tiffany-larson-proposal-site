@@ -1,0 +1,123 @@
+
+> web54-tiffany-larson-proposal@0.1.0 verify
+> npm run generate:icons && npm run generate:social && npm run audit:assets && npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e && npm run audit:metadata
+
+
+> web54-tiffany-larson-proposal@0.1.0 generate:icons
+> tsx scripts/vectors.ts && tsx scripts/generate-icons.ts
+
+
+> web54-tiffany-larson-proposal@0.1.0 generate:social
+> tsx scripts/generate-social-images.ts
+
+
+> web54-tiffany-larson-proposal@0.1.0 audit:assets
+> tsx scripts/audit-assets.ts
+
+{ count: 49, unique: 46, bytes: 15247720 }
+
+> web54-tiffany-larson-proposal@0.1.0 lint
+> eslint
+
+
+> web54-tiffany-larson-proposal@0.1.0 typecheck
+> tsc --noEmit
+
+
+> web54-tiffany-larson-proposal@0.1.0 test
+> vitest run tests/unit.test.ts
+
+
+ RUN  v5.1.2 /Users/tylersmith/coding/Projects/CLIENT WORK/PROPOSALS/Web54-tiffany-larson-proposal-site/Web54-Tiffany-Larson-proposal
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  08:34:17
+   Duration  153ms (import 54%, transform 39%, tests 5%, worker 3%)
+
+
+> web54-tiffany-larson-proposal@0.1.0 prebuild
+> tsx scripts/check-cards.ts
+
+
+> web54-tiffany-larson-proposal@0.1.0 build
+> next build
+
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 17ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 334ms
+  Running TypeScript ...
+  Finished TypeScript in 1191ms ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/15) ...
+  Generating static pages using 11 workers (3/15) 
+  Generating static pages using 11 workers (7/15) 
+  Generating static pages using 11 workers (11/15) 
+✓ Generating static pages using 11 workers (15/15) in 175ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ƒ /api/contact
+├ ○ /contact
+├   /home/[slug]
+│ ├ ● /home/meximodo
+│ ├ ● /home/stonecrop
+│ ├ ● /home/stepping-stones
+│ └ ● [+3 more paths]
+├ ○ /manifest.webmanifest
+├ ○ /robots.txt
+└ ○ /sitemap.xml
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+
+> web54-tiffany-larson-proposal@0.1.0 test:e2e
+> playwright test
+
+[WebServer] (node:89331) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 15 tests using 3 workers
+
+(node:89334) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:89332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:89333) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 [webkit] › tests/site.spec.ts:22:1 › accessibility and route integrity (4.5s)
+  ✓   4 [webkit] › tests/site.spec.ts:52:1 › menu, history and work (986ms)
+  ✓   5 [webkit] › tests/site.spec.ts:93:1 › gallery, project navigation and copy (674ms)
+  ✓   1 [firefox] › tests/site.spec.ts:22:1 › accessibility and route integrity (6.3s)
+  ✓   6 [webkit] › tests/site.spec.ts:117:1 › validation, error, retry and simulated delivery (2.1s)
+  ✓   8 [webkit] › tests/site.spec.ts:156:1 › local API demo and honeypot (39ms)
+  ✓   7 [firefox] › tests/site.spec.ts:52:1 › menu, history and work (2.1s)
+  ✓   9 [firefox] › tests/site.spec.ts:93:1 › gallery, project navigation and copy (1.5s)
+  ✓   2 [chromium] › tests/site.spec.ts:22:1 › accessibility and route integrity (11.1s)
+  ✓  10 [firefox] › tests/site.spec.ts:117:1 › validation, error, retry and simulated delivery (1.2s)
+  ✓  12 [firefox] › tests/site.spec.ts:156:1 › local API demo and honeypot (35ms)
+  ✓  11 [chromium] › tests/site.spec.ts:52:1 › menu, history and work (6.3s)
+  ✓  13 [chromium] › tests/site.spec.ts:93:1 › gallery, project navigation and copy (2.8s)
+  ✓  14 [chromium] › tests/site.spec.ts:117:1 › validation, error, retry and simulated delivery (4.2s)
+  ✓  15 [chromium] › tests/site.spec.ts:156:1 › local API demo and honeypot (29ms)
+
+  15 passed (25.3s)
+
+> web54-tiffany-larson-proposal@0.1.0 audit:metadata
+> tsx scripts/audit-metadata.ts
+
+▲ Next.js 16.5.3
+- Local:         http://127.0.0.1:4174
+- Network:       http://127.0.0.1:4174
+✓ Ready in 75ms
+✓ Running next.config.ts took 18ms
+[] 0
