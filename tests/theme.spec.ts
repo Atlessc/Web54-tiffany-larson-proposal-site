@@ -38,3 +38,56 @@ test("light theme accessibility and reflow", async ({ page }) => {
     expect(violations.map((v) => v.id + " " + v.nodes[0].html)).toEqual([]);
   }
 });
+
+test("portrait and signature swap smoothly and respect reduced motion", async ({
+  page,
+}) => {
+  await page.addInitScript(() => sessionStorage.setItem("seenSignature", "1"));
+  await page.goto("/");
+  const button = page.locator(".themeButton");
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 850 });
+    const positions = () =>
+      page.evaluate(
+        (axis) =>
+          [".photo", ".hero h1"].map(
+            (sel) => document.querySelector(sel)!.getBoundingClientRect()[axis],
+          ),
+        width > 700 ? ("x" as const) : ("y" as const),
+      );
+    const start = await positions();
+    await button.click();
+    const count = await page.evaluate(() => {
+      const animations = document
+        .getAnimations()
+        .filter((a) => a.id === "hero-swap");
+      animations.forEach((a) => {
+        a.pause();
+        a.currentTime = 300;
+      });
+      return animations.length;
+    });
+    expect(count).toBeGreaterThanOrEqual(2);
+    const mid = await positions();
+    await page.evaluate(() =>
+      document
+        .getAnimations()
+        .filter((a) => a.id === "hero-swap")
+        .forEach((a) => a.finish()),
+    );
+    const end = await positions();
+    expect(mid[0]).toBeGreaterThan(start[0]);
+    expect(mid[0]).toBeLessThan(end[0]);
+    expect(mid[1]).toBeLessThan(start[1]);
+    expect(mid[1]).toBeGreaterThan(end[1]);
+    await button.click();
+    await expect.poll(positions).toEqual(start);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await button.click();
+  expect(
+    await page.evaluate(() =>
+      document.getAnimations().some((a) => a.id === "hero-swap"),
+    ),
+  ).toBe(false);
+});

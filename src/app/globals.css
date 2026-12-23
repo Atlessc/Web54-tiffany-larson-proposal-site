@@ -1153,7 +1153,8 @@ html[data-theme="light"] body {
   --error: #82112e;
 }
 html[data-theme="light"] .hero {
-  background: radial-gradient(#29173313 0.7px, transparent 0.9px) 0 0 / 4px 4px;
+  background: var(--bg) radial-gradient(#29173313 0.7px, transparent 0.9px) 0
+    0 / 4px 4px;
 }
 html[data-theme="light"] .hero h1 {
   left: 5%;
@@ -1166,7 +1167,8 @@ html[data-theme="light"] .photo {
   right: -1%;
   filter: grayscale(1);
 }
-html[data-theme="light"] .hero:before {
+.hero:before {
+  opacity: 0;
   content: "";
   position: absolute;
   right: 5%;
@@ -1175,6 +1177,9 @@ html[data-theme="light"] .hero:before {
   height: 69%;
   background: var(--color-lavender);
   rotate: -10deg;
+}
+html[data-theme="light"] .hero:before {
+  opacity: 1;
 }
 html[data-theme="light"] .orbit {
   left: auto;
@@ -1200,7 +1205,7 @@ html[data-theme="light"] .indexMode .active {
     left: 14%;
     top: 3%;
   }
-  html[data-theme="light"] .hero:before {
+  .hero:before {
     width: 86%;
     height: 43%;
     top: 55%;
@@ -1208,13 +1213,13 @@ html[data-theme="light"] .indexMode .active {
   html[data-theme="light"] .photo {
     right: 6%;
     top: 55%;
-    mask-image: none;
+    mask-image: linear-gradient(black 63%, transparent 85%);
   }
   html[data-theme="light"] .orbit {
     top: 53%;
   }
   html[data-theme="light"] .gesture {
-    display: none;
+    opacity: 0;
   }
   html[data-theme="light"] .spark {
     left: 7%;
@@ -1227,11 +1232,29 @@ html[data-theme="light"] .indexMode .active {
   }
 }
 @media (max-width: 700px) {
-  html[data-theme="light"] .hero:before {
+  .hero:before {
     rotate: 0deg;
     clip-path: polygon(2% 0, 100% 0, 96% 89%, 0 100%);
   }
   html[data-theme="light"] .orbit {
     top: 60%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero {
+    transition:
+      background-color 560ms ease,
+      color 480ms ease;
+  }
+  .hero:before {
+    transition: opacity 540ms ease;
+  }
+  .hero .photo,
+  .hero .signature {
+    transition: filter 600ms var(--ease);
+  }
+  .hero .gesture {
+    transition: opacity 280ms ease;
   }
 }
