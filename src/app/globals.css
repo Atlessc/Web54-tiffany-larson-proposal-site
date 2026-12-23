@@ -27,8 +27,7 @@ body {
   flex-direction: column;
   justify-content: space-between;
 }
-body:has(.bio),
-body:has(.contactPage),
+html[data-theme="light"] body,
 .drawer,
 .paper {
   --bg: var(--color-ivory);
@@ -37,7 +36,7 @@ body:has(.contactPage),
   --accent: var(--fg);
   --rule: #140b1b88;
 }
-body:has(.contactPage),
+html[data-theme="light"] body:has(.contactPage),
 .drawer {
   --bg: var(--color-chartreuse);
 }
@@ -142,7 +141,7 @@ header :is([aria-current], a:hover, a:focus-visible) .swash {
 .mini {
   width: clamp(64px, 7vw, 116px);
 }
-body:has(.bio, .contactPage) .mini,
+html[data-theme="light"] .mini,
 .drawer .mini {
   filter: brightness(0);
 }
@@ -169,22 +168,22 @@ body:has(.contactPage) .invite {
   height: 40vw;
   color: var(--accent);
   overflow: hidden;
-  background: #100917;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
 }
 .photo {
   position: absolute;
-  inset: 0 46% 0 0;
-  mask-image: linear-gradient(90deg, black 83%, transparent);
+  top: 0;
+  left: -4%;
+  width: 57.5%;
+  aspect-ratio: 760/764;
 }
-.photo img {
-  object-fit: cover;
-  object-position: 78% 11%;
-  transform: scale(1.55);
-  transform-origin: 58% top;
-  mix-blend-mode: lighten;
-}
-.photo {
-  background: #100917;
+.orbit {
+  position: absolute;
+  width: 52%;
+  top: 14%;
+  left: -3%;
+  rotate: -6deg;
 }
 .hero h1 {
   position: absolute;
@@ -410,7 +409,7 @@ sup {
   object-fit: cover;
   filter: grayscale(1);
   border-radius: 68% 32% 47% 53% / 64% 34% 66% 36%;
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
 }
 .bio figure svg {
   position: absolute;
@@ -425,6 +424,7 @@ sup {
   margin-top: 0.65em;
 }
 .highlight {
+  color: var(--color-ink);
   padding: 0.2em 1em;
   background: #baff42;
   border-radius: 50% 24%;
@@ -509,7 +509,7 @@ form small {
 }
 label small,
 [role="alert"] {
-  color: #82112e;
+  color: var(--error, #ff9eb5);
 }
 .success {
   font-size: 1.4em;
@@ -766,13 +766,13 @@ dialog section {
     height: 120vw;
   }
   .photo {
-    inset: 0 0 20%;
-    mask-image: linear-gradient(black 55%, transparent);
+    left: 7%;
+    width: 86%;
+    mask-image: linear-gradient(black 53%, transparent 77%);
   }
-  .photo img {
-    transform: scale(1.35);
-    transform-origin: 48% top;
-    object-position: 75% top;
+  .orbit {
+    width: 104%;
+    top: 10%;
   }
   .hero h1 {
     width: 72%;
@@ -1090,5 +1090,148 @@ dialog section {
         url("/icons/left.svg") 1 8,
         pointer;
     }
+  }
+}
+
+#top .identity {
+  margin-right: auto;
+}
+.themeButton {
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  color: var(--accent);
+}
+.themeButton .night,
+html[data-theme="light"] .themeButton .day {
+  display: none;
+}
+html[data-theme="light"] .themeButton .night {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .themeButton svg {
+    transition: transform 0.32s var(--ease);
+  }
+  .themeButton:hover svg {
+    transform: rotate(24deg);
+  }
+}
+@media (min-width: 701px) and (max-width: 980px) {
+  #top .descriptor {
+    font-size: 14px;
+  }
+  #top {
+    gap: 9px;
+  }
+  #top .social .mark {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  #top {
+    gap: 4px;
+  }
+}
+html:not([data-theme="light"]) .contactPage h1,
+html:not([data-theme="light"]) .success .mark {
+  color: var(--accent);
+  fill: currentColor;
+}
+html:not([data-theme="light"]) .send {
+  color: var(--accent);
+}
+html:not([data-theme="light"]) .paper {
+  background: #21172a;
+  color: var(--color-ivory);
+  --focus: var(--color-chartreuse);
+}
+html:not([data-theme="light"]) .personal-projects .piece {
+  color: var(--color-ink);
+}
+html[data-theme="light"] body {
+  --error: #82112e;
+}
+html[data-theme="light"] .hero {
+  background: radial-gradient(#29173313 0.7px, transparent 0.9px) 0 0 / 4px 4px;
+}
+html[data-theme="light"] .hero h1 {
+  left: 5%;
+}
+html[data-theme="light"] .signature {
+  filter: brightness(0) drop-shadow(0.36vw 0.44vw 0 var(--color-chartreuse));
+}
+html[data-theme="light"] .photo {
+  left: auto;
+  right: -1%;
+  filter: grayscale(1);
+}
+html[data-theme="light"] .hero:before {
+  content: "";
+  position: absolute;
+  right: 5%;
+  top: 19%;
+  width: 42%;
+  height: 69%;
+  background: var(--color-lavender);
+  rotate: -10deg;
+}
+html[data-theme="light"] .orbit {
+  left: auto;
+  right: -1%;
+  color: var(--color-chartreuse);
+  rotate: 4deg;
+}
+html[data-theme="light"] .gesture {
+  right: 50%;
+}
+html[data-theme="light"] .spark {
+  left: 48%;
+}
+html[data-theme="light"] .modes [aria-pressed="true"],
+html[data-theme="light"] .indexMode .active {
+  background: var(--color-chartreuse);
+}
+html[data-theme="light"] .indexMode .active {
+  padding-inline: 0.25em;
+}
+@media (max-width: 700px) {
+  html[data-theme="light"] .hero h1 {
+    left: 14%;
+    top: 3%;
+  }
+  html[data-theme="light"] .hero:before {
+    width: 86%;
+    height: 43%;
+    top: 55%;
+  }
+  html[data-theme="light"] .photo {
+    right: 6%;
+    top: 55%;
+    mask-image: none;
+  }
+  html[data-theme="light"] .orbit {
+    top: 53%;
+  }
+  html[data-theme="light"] .gesture {
+    display: none;
+  }
+  html[data-theme="light"] .spark {
+    left: 7%;
+    top: 49%;
+  }
+}
+@media (max-width: 1050px) {
+  .indexMode .workHead h2 {
+    max-width: calc(100% - 92px);
+  }
+}
+@media (max-width: 700px) {
+  html[data-theme="light"] .hero:before {
+    rotate: 0deg;
+    clip-path: polygon(2% 0, 100% 0, 96% 89%, 0 100%);
+  }
+  html[data-theme="light"] .orbit {
+    top: 60%;
   }
 }

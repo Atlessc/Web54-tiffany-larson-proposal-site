@@ -39,13 +39,20 @@ export function Hero() {
   }, []);
   return (
     <section ref={root} className="hero">
+      <svg className="orbit" viewBox="0 0 660 320" aria-hidden="true">
+        <path
+          fill="currentColor"
+          fillRule="evenodd"
+          d="M4 233C17 88 658 -78 655 74C648 213 1 401 4 233Z M10 234C9 356 640 209 649 73C658 -63 22 96 10 234Z"
+        />
+      </svg>
       <div className="photo">
         <Image
-          src="/images/portrait/home.webp"
+          src="/images/portrait/tiffany.svg"
+          unoptimized
           alt="Tiffany looking over her hand"
           fill
           preload
-          sizes="(max-width:700px) 220vw, 115vw"
         />
       </div>
       <h1>

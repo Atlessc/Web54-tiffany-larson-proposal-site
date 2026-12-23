@@ -1,4 +1,5 @@
 "use client";
+import { ThemeToggle } from "./theme";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useRef } from "react";
@@ -70,6 +71,7 @@ export function Nav() {
           {items()}
           <Social />
         </nav>
+        <ThemeToggle />
         <button
           className="toggle"
           aria-label="Open menu"

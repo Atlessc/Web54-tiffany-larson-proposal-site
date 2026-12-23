@@ -19,7 +19,14 @@ export const metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("tiffany-theme")==="light")document.documentElement.dataset.theme="light"}catch{}`,
+          }}
+        />
+      </head>
       <body className="flex-col content-between">
         <div>
           <a className="skip" href="#main">
