@@ -1,0 +1,23 @@
+ src/app/globals.css          | 157 ---------------------
+ src/app/home/[slug]/page.tsx |   5 +-
+ src/app/layout.tsx           |   5 +-
+ src/hero-swap.ts             |   3 +-
+ src/portfolio.tsx            | 325 ++++++++++++++++++++++++++++---------------
+ src/theme-wipe.ts            |  10 +-
+ tests/site.spec.ts           |   1 +
+ tests/wipe.spec.ts           |  10 +-
+ 8 files changed, 234 insertions(+), 282 deletions(-)
+ M src/app/globals.css
+ M src/app/home/[slug]/page.tsx
+ M src/app/layout.tsx
+ M src/hero-swap.ts
+ M src/portfolio.tsx
+ M src/theme-wipe.ts
+ M tests/site.spec.ts
+ M tests/wipe.spec.ts
+?? reports/R03-studio-pinboard/
+?? src/app/work.css
+?? src/arrival.tsx
+?? src/pinboard.tsx
+?? src/work-motion.ts
+?? tests/pinboard.spec.ts

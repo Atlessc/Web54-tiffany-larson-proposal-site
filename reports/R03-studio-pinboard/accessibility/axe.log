@@ -1,0 +1,34 @@
+
+> web54-tiffany-larson-proposal@0.1.0 test:a11y
+> playwright test -g accessibility
+
+[WebServer] (node:8557) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 9 tests using 3 workers
+
+(node:8558) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8559) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › tests/pinboard.spec.ts:54:1 › Index accessibility and responsive controls (415ms)
+(node:8575) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [chromium] › tests/theme.spec.ts:23:1 › light theme accessibility and reflow (982ms)
+(node:8580) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [firefox] › tests/pinboard.spec.ts:54:1 › Index accessibility and responsive controls (1.5s)
+  ✓  6 [firefox] › tests/theme.spec.ts:23:1 › light theme accessibility and reflow (3.1s)
+(node:8647) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  7 [webkit] › tests/pinboard.spec.ts:54:1 › Index accessibility and responsive controls (1.1s)
+  ✓  5 [firefox] › tests/site.spec.ts:22:1 › accessibility and route integrity (7.1s)
+(node:8682) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [chromium] › tests/site.spec.ts:22:1 › accessibility and route integrity (11.5s)
+  ✓  9 [webkit] › tests/theme.spec.ts:23:1 › light theme accessibility and reflow (2.2s)
+  ✓  8 [webkit] › tests/site.spec.ts:22:1 › accessibility and route integrity (4.4s)
+
+  9 passed (12.9s)

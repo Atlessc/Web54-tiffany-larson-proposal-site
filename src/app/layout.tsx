@@ -1,6 +1,7 @@
 import "@fontsource-variable/space-grotesk";
 import "./globals.css";
 import "./hero.css";
+import "./work.css";
 import { Nav, Social } from "@/nav";
 import { Arrow, Mark } from "@/brand";
 import Link from "next/link";
@@ -31,9 +32,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           dangerouslySetInnerHTML={{
             __html: `<script>
               { const rootTheme = document.documentElement.dataset;
-              try { if (localStorage.getItem("tiffany-theme") === "light") rootTheme.theme = "light" } catch {}
+              try { if(localStorage.view==="index") rootTheme.view="index"; if (localStorage.getItem("tiffany-theme") === "light") rootTheme.theme = "light" } catch {}
               if (location.pathname === "/" && !location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
                 rootTheme.opening = "pending";
+                if (!rootTheme.view) rootTheme.board = "pending";
+                setTimeout(() => { if (rootTheme.board) rootTheme.board = "expired" }, 900);
                 setTimeout(() => { if (rootTheme.opening) rootTheme.opening = "expired" }, 900);
               }
             }</script>`,

@@ -52,6 +52,7 @@ test("accessibility and route integrity", async ({ page: p }) => {
 test("menu, history and work", async ({ page: p }) => {
   await p.goto("/");
   await p.locator("#work").scrollIntoViewIfNeeded();
+  await p.getByRole("button", { name: "Index" }).click();
   await shot(p, "index");
   await p.getByLabel("Next preview").click();
   await expect(p.locator(".preview>a")).toHaveAttribute(

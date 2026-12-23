@@ -36,7 +36,7 @@ const workRects = () =>
     "#work",
     ".workHead h2",
     ".rows a span",
-    ".preview img",
+    ".preview > a img",
     ".themeButton",
   ].map((selector) => {
     const { x, y, width, height } = document
@@ -49,9 +49,12 @@ test("the moving root mask keeps Meximodo and Work registered", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1340, height: 900 });
+  await page.addInitScript(() => {
+    localStorage.view = "index";
+  });
   await page.goto("/");
   await page
-    .locator(".preview img")
+    .locator(".preview > a img")
     .evaluate((img: HTMLImageElement) => img.decode());
   await page.evaluate(async () => {
     await document.fonts.ready;
@@ -106,6 +109,9 @@ test("grid, selection and scroll survive a wipe and breakpoint change", async ({
         el.getBoundingClientRect().top,
         el.getBoundingClientRect().width,
       ]);
+  await page.waitForFunction(
+    () => !document.getAnimations().some((a) => a.id === "work"),
+  );
   const before = await position();
   await page
     .locator(".themeButton")

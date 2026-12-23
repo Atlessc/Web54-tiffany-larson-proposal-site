@@ -57,8 +57,8 @@ export function startWipe(theme: Theme, sync: () => void, release: () => void) {
   root.dataset.intent = theme;
 
   // Chromium can retarget a real pointer click to the snapshot root.
-  // Only relay a missed, unmodified activation inside a live header control.
-  function hitHeader(event: MouseEvent) {
+  // Only relay a missed, unmodified activation inside a live header or portfolio control.
+  function hitControl(event: MouseEvent) {
     if (
       event.target !== root ||
       event.metaKey ||
@@ -68,7 +68,7 @@ export function startWipe(theme: Theme, sync: () => void, release: () => void) {
     )
       return;
     for (const control of document.querySelectorAll<HTMLElement>(
-      "#top a, #top button",
+      "#top a, #top button, #work button, #work a",
     )) {
       const { left, top, right, bottom, width } =
         control.getBoundingClientRect();
@@ -86,12 +86,12 @@ export function startWipe(theme: Theme, sync: () => void, release: () => void) {
       }
     }
   }
-  root.addEventListener("click", hitHeader);
+  root.addEventListener("click", hitControl);
 
   function finish() {
     if (!active) return;
     active = false;
-    root.removeEventListener("click", hitHeader);
+    root.removeEventListener("click", hitControl);
     root.dataset.theme = root.dataset.intent;
     delete root.dataset.intent;
     transition.skipTransition();

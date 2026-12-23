@@ -1,0 +1,10 @@
+
+> web54-tiffany-larson-proposal@0.1.0 audit:metadata
+> tsx scripts/audit-metadata.ts
+
+▲ Next.js 16.5.3
+- Local:         http://127.0.0.1:4174
+- Network:       http://127.0.0.1:4174
+✓ Ready in 67ms
+✓ Running next.config.ts took 16ms
+[] 0

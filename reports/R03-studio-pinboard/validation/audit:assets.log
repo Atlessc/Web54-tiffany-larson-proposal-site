@@ -1,0 +1,5 @@
+
+> web54-tiffany-larson-proposal@0.1.0 audit:assets
+> tsx scripts/audit-assets.ts
+
+{ count: 49, unique: 46, bytes: 15247720 }

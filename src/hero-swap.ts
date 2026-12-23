@@ -224,10 +224,9 @@ function controller(hero: HTMLElement) {
       return;
     }
     stop();
-    const box = hero.getBoundingClientRect();
+    window.dispatchEvent(new Event("work-settle"));
     if (
       motion.matches ||
-      box.bottom <= 0 ||
       !document.startViewTransition ||
       !CSS.supports("clip-path", 'path("M0 0 H1 V1 Z")')
     ) {

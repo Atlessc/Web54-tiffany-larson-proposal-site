@@ -1,0 +1,10 @@
+/private/tmp/tiffany-r03-refs.xEVNgX/Tiffany-R03-Studio-Pinboard-Dark.png: PNG image data, 1340 x 1819, 8-bit/color RGB, non-interlaced
+ 2021733 /private/tmp/tiffany-r03-refs.xEVNgX/Tiffany-R03-Studio-Pinboard-Dark.png
+7d78ae6cc94b15d8a2ca92438b384239994f3033
+/private/tmp/tiffany-r03-refs.xEVNgX/Tiffany-R03-Studio-Pinboard-Light.png: PNG image data, 1340 x 1819, 8-bit/color RGB, non-interlaced
+ 2329200 /private/tmp/tiffany-r03-refs.xEVNgX/Tiffany-R03-Studio-Pinboard-Light.png
+95082bbaec569a7743a808e411658899a167c633
+/private/tmp/tiffany-r03-refs.xEVNgX/Tiffany-R03-Studio-Pinboard.png: PNG image data, 2680 x 1819, 8-bit/color RGB, non-interlaced
+ 3634683 /private/tmp/tiffany-r03-refs.xEVNgX/Tiffany-R03-Studio-Pinboard.png
+d74a44a6e2aee71a6e7456a4feef06f839fc291c
+ad0d04fca0b614e9bd7bc6712ce7a9ac5b5299f0

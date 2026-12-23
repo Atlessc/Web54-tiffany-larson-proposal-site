@@ -1,3 +1,4 @@
+import { Banner } from "@/arrival";
 import { projects } from "@/content";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -52,7 +53,7 @@ export default async function Page(props: Props) {
           <Share project={p} />
         </section>
       </div>
-      <div className="banner">
+      <Banner>
         <Image
           src={lead?.path || p.cover}
           alt={lead?.alt || p.name + " cover"}
@@ -60,7 +61,7 @@ export default async function Page(props: Props) {
           preload
           sizes="100vw"
         />
-      </div>
+      </Banner>
       <section className="paper">
         <div className="intro">
           <h2>

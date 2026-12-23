@@ -1,0 +1,9 @@
+▲ Next.js 16.5.3 (Turbopack)
+- Local:         http://127.0.0.1:4251
+- Network:       http://127.0.0.1:4251
+✓ Ready in 240ms
+✓ Running next.config.ts took 26ms
+
+ GET / 200 in 172ms (next.js: 63ms, application-code: 109ms)
+ GET /home/meximodo 200 in 217ms (next.js: 6ms, generate-params: 191ms, application-code: 21ms)
+[?25h

@@ -1,0 +1,110 @@
+initial { documents: 5, nodes: 566, jsEventListeners: 353 } 3137856 {
+  cls: 0,
+  frames: 111,
+  p95: 16.700000000000045,
+  long: [],
+  active: [],
+  transfers: 0
+}
+[
+  [
+    'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fmeximodo%2F12.webp&w=384&q=75',
+    11750,
+    74
+  ],
+  [
+    'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fstonecrop%2F01.webp&w=384&q=75',
+    14408,
+    74
+  ],
+  [
+    'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fstepping-stones%2Fcover.webp&w=384&q=75',
+    6804,
+    74
+  ],
+  [
+    'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Flogos%2Fcover.webp&w=384&q=75',
+    15330,
+    74
+  ],
+  [
+    'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fpersonal-projects%2Fcover.webp&w=384&q=75',
+    29778,
+    74
+  ],
+  [
+    'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fblaseball%2Fcover.webp&w=384&q=75',
+    9484,
+    74
+  ]
+]
+20 mode cycles { documents: 6, nodes: 598, jsEventListeners: 379 } 5514532 {
+  cls: 2.857505194990535,
+  frames: 790,
+  p95: 16.799999999999272,
+  long: [],
+  active: [],
+  transfers: 0
+}
+20 wipes { documents: 6, nodes: 600, jsEventListeners: 379 } 5575928 {
+  cls: 2.857505194990535,
+  frames: 1966,
+  p95: 16.799999999999272,
+  long: [],
+  active: [],
+  transfers: 0
+}
+20 reversals { documents: 6, nodes: 600, jsEventListeners: 379 } 5586688 {
+  cls: 2.857505194990535,
+  frames: 2472,
+  p95: 16.799999999999272,
+  long: [],
+  active: [],
+  transfers: 0
+}
+orientation, motion change, three returns { documents: 7, nodes: 597, jsEventListeners: 406 } 5848664 {
+  cls: 2.857505194990535,
+  frames: 2627,
+  p95: 16.799999999999272,
+  long: [],
+  active: [],
+  transfers: 0
+}
+duplicate image resources [
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fmeximodo%2F01.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fmeximodo%2F02.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fstonecrop%2F02.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fmeximodo%2F01.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fmeximodo%2F02.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fstonecrop%2F02.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fstonecrop%2F00.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fmeximodo%2F05.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Flogos%2F00.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Flogos%2F01.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Flogos%2F02.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fpersonal-projects%2F02.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fstonecrop%2F02.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fblaseball%2F00.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fblaseball%2F01.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fblaseball%2F02.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Flogos%2F00.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Flogos%2F01.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Flogos%2F02.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fpersonal-projects%2F00.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fpersonal-projects%2F01.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fpersonal-projects%2F02.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fstonecrop%2F00.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fblaseball%2F00.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fblaseball%2F01.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fblaseball%2F02.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fmeximodo%2F01.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fmeximodo%2F02.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fstonecrop%2F02.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fmeximodo%2F05.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Flogos%2F00.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Flogos%2F01.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Flogos%2F02.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fpersonal-projects%2F00.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fpersonal-projects%2F01.webp&w=256&q=75',
+  'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fpersonal-projects%2F02.webp&w=256&q=75'
+]

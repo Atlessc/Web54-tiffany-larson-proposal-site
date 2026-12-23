@@ -1,0 +1,5 @@
+auto Index true [ 1280, 1280 ]
+auto Grid true [ 1280, 1280 ]
+stable Index true [ 1280, 1280 ]
+stable Grid true [ 1280, 1280 ]
+back [ '/', '/home/meximodo', 0 ]

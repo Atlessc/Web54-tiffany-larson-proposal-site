@@ -1,0 +1,57 @@
+initial { documents: 6, nodes: 1226, jsEventListeners: 660 } 6985764 {
+  cls: 0.00003551215471151704,
+  frames: 121,
+  p95: 16.700000000000273,
+  long: [],
+  active: [],
+  transfers: 0
+}
+[
+  [
+    'http://127.0.0.1:4251/_next/image?url=%2Fimages%2Fprojects%2Fmeximodo%2F12.webp&w=384&q=75',
+    11750,
+    123
+  ],
+  [
+    'http://127.0.0.1:4251/_next/image?url=%2Fimages%2Fprojects%2Fstepping-stones%2Fcover.webp&w=384&q=75',
+    6804,
+    107
+  ],
+  [
+    'http://127.0.0.1:4251/_next/image?url=%2Fimages%2Fprojects%2Fstonecrop%2F01.webp&w=384&q=75',
+    14408,
+    121
+  ],
+  [
+    'http://127.0.0.1:4251/_next/image?url=%2Fimages%2Fprojects%2Fblaseball%2Fcover.webp&w=384&q=75',
+    9484,
+    166
+  ],
+  [
+    'http://127.0.0.1:4251/_next/image?url=%2Fimages%2Fprojects%2Flogos%2Fcover.webp&w=384&q=75',
+    15330,
+    189
+  ],
+  [
+    'http://127.0.0.1:4251/_next/image?url=%2Fimages%2Fprojects%2Fpersonal-projects%2Fcover.webp&w=384&q=75',
+    29778,
+    202
+  ]
+]
+The resource http://127.0.0.1:4251/images/portrait/tiffany.svg was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it 
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+locator.evaluate: Timeout 6000ms exceeded.
+Call log:
+[2m  - waiting for locator('.modes button:last-child')[22m
+
+    at click (/private/tmp/tiff021.W3NoxY/stress3.cjs.bak:12:29)
+    at mode (/private/tmp/tiff021.W3NoxY/stress3.cjs.bak:12:60)
+    at /private/tmp/tiff021.W3NoxY/stress3.cjs.bak:13:147 {
+  log: [ "  - waiting for locator('.modes button:last-child')" ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.0

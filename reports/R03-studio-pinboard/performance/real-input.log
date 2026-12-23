@@ -1,0 +1,73 @@
+initial { documents: 5, nodes: 569, jsEventListeners: 353 } 3127020 {
+  cls: 0.00003551215471151704,
+  frames: 112,
+  p95: 16.700000000000045,
+  long: [],
+  active: [],
+  transfers: 0
+}
+[
+  [
+    'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fmeximodo%2F12.webp&w=384&q=75',
+    11750,
+    53
+  ],
+  [
+    'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fstonecrop%2F01.webp&w=384&q=75',
+    14408,
+    53
+  ],
+  [
+    'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fstepping-stones%2Fcover.webp&w=384&q=75',
+    6804,
+    53
+  ],
+  [
+    'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Flogos%2Fcover.webp&w=384&q=75',
+    15330,
+    53
+  ],
+  [
+    'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fpersonal-projects%2Fcover.webp&w=384&q=75',
+    29778,
+    54
+  ],
+  [
+    'http://127.0.0.1:4253/_next/image?url=%2Fimages%2Fprojects%2Fblaseball%2Fcover.webp&w=384&q=75',
+    9484,
+    54
+  ]
+]
+20 mode cycles { documents: 6, nodes: 601, jsEventListeners: 379 } 5628976 {
+  cls: 0.00003551215471151704,
+  frames: 866,
+  p95: 16.700000000000728,
+  long: [],
+  active: [],
+  transfers: 0
+}
+20 wipes { documents: 6, nodes: 603, jsEventListeners: 379 } 5682172 {
+  cls: 0.00003551215471151704,
+  frames: 2058,
+  p95: 16.799999999999272,
+  long: [],
+  active: [],
+  transfers: 0
+}
+20 reversals { documents: 6, nodes: 603, jsEventListeners: 379 } 5695568 {
+  cls: 0.00003551215471151704,
+  frames: 2552,
+  p95: 16.799999999999272,
+  long: [],
+  active: [],
+  transfers: 0
+}
+orientation, motion change, three returns { documents: 7, nodes: 600, jsEventListeners: 406 } 5931732 {
+  cls: 0.00003551215471151704,
+  frames: 2712,
+  p95: 16.799999999999272,
+  long: [],
+  active: [],
+  transfers: 0
+}
+duplicate image resources [ 30, 12 ]

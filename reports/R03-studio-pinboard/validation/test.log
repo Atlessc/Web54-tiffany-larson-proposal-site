@@ -1,0 +1,13 @@
+
+> web54-tiffany-larson-proposal@0.1.0 test
+> vitest run tests/unit.test.ts
+
+
+ RUN  v5.1.2 /private/tmp/tiff021.W3NoxY
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  13:46:01
+   Duration  122ms (import 77%, transform 12%, tests 7%, worker 4%)
+

@@ -163,16 +163,7 @@ footer {
 body:has(.contactPage) .invite {
   display: none;
 }
-#work {
-  padding: 3vw var(--pad) 6vw;
-  display: grid;
-  grid-template-columns: 42% 54%;
-  gap: 0 4%;
-  align-items: start;
-}
-.workHead,
 .legend,
-.rows a span,
 .projectHead section,
 .piece small,
 .lightbox nav {
@@ -180,79 +171,11 @@ body:has(.contactPage) .invite {
   align-items: center;
   justify-content: space-between;
 }
-.workHead {
-  position: relative;
-  margin-bottom: 2vw;
-}
-.workHead h2 {
-  width: 78%;
-  position: relative;
-  color: var(--accent);
-}
-.workHead .work {
-  width: 100%;
-}
-sup {
-  position: absolute;
-  left: 100%;
-  top: 8%;
-  font-size: 1.65vw;
-  display: flex;
-  align-items: center;
-  color: var(--fg);
-}
-.modes {
-  display: flex;
-  position: absolute;
-  bottom: 0;
-  right: 0;
-}
-.modes button,
 .toggle,
 .drawer button,
 .lightbox button {
   width: 44px;
   justify-content: center;
-}
-.modes [aria-pressed="true"] {
-  color: var(--accent);
-}
-.rows a {
-  display: block;
-  border-bottom: 1px solid var(--rule);
-  font-size: clamp(19px, 2.18vw, 50px);
-  font-weight: 650;
-  letter-spacing: -0.045em;
-  padding: 0.42em 0;
-}
-.rows a span {
-  justify-content: flex-start;
-  gap: 0.55em;
-  line-height: 1.07;
-  min-height: 40px;
-}
-.rows .next {
-  margin-left: auto;
-  opacity: 0;
-  translate: -12px;
-  transition:
-    opacity 0.22s var(--ease),
-    translate 0.22s var(--ease);
-  width: 1.55em;
-}
-.rows [class*="index-"] {
-  color: var(--accent);
-  width: 1.42em;
-}
-.indexMode .active,
-.rows a:is(:focus-visible, :hover) {
-  color: var(--accent);
-}
-.indexMode .active .next,
-.rows a:is(:focus-visible, :hover) .next,
-.gridMode .next {
-  opacity: 1;
-  translate: 0;
 }
 .preview {
   grid-column: 2;
@@ -286,39 +209,6 @@ sup {
 }
 .legend a {
   color: var(--accent);
-}
-#work.gridMode {
-  display: block;
-}
-.gridMode h2 {
-  width: 26vw;
-}
-.gridMode .rows {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 3vw 2vw;
-}
-.gridMode .rows a {
-  grid-column: span 5;
-  border: 0;
-}
-.gridMode .rows a:is(:nth-child(1), :nth-child(4), :nth-child(5)) {
-  grid-column: span 7;
-}
-.gridMode img {
-  width: 100%;
-  height: 32vw;
-  object-fit: cover;
-  margin-bottom: 0.5em;
-  transition: transform 0.35s;
-}
-.gridMode a:hover img {
-  transform: scale(0.98);
-}
-.gridMode small {
-  font-size: 0.6em;
-  font-weight: 500;
-  letter-spacing: 0;
 }
 .bio,
 .contactPage {
@@ -708,25 +598,6 @@ dialog section {
   .identity .initial-t {
     width: 1.55em;
   }
-  #work {
-    display: flex;
-    flex-direction: column;
-    padding-block: 8vw;
-  }
-  .workHead {
-    width: 100%;
-    margin-bottom: 5vw;
-  }
-  .workHead h2,
-  .gridMode h2 {
-    width: 70%;
-  }
-  sup {
-    font-size: 4vw;
-  }
-  .modes {
-    right: -6px;
-  }
   .preview {
     order: 1;
   }
@@ -750,7 +621,6 @@ dialog section {
   .legend .next {
     width: 1.75em;
   }
-  .gridMode .rows,
   .bio,
   .contactPage,
   .intro,
@@ -758,10 +628,6 @@ dialog section {
   .personal-projects .pieces,
   .blaseball .pieces {
     display: block;
-  }
-  .gridMode img {
-    height: auto;
-    margin-top: 1em;
   }
   .bio,
   .contactPage,
@@ -888,14 +754,6 @@ dialog section {
 }
 .bio figure img {
   object-position: 40% 50%;
-}
-@media (min-width: 701px) {
-  .rows a span {
-    font-size: 0.96em;
-  }
-  .indexMode .rows a:nth-child(3) span {
-    font-size: 0.85em;
-  }
 }
 .bio {
   overflow: clip;
@@ -1052,19 +910,4 @@ html:not([data-theme="light"]) .personal-projects .piece {
 }
 html[data-theme="light"] body {
   --error: #82112e;
-}
-html[data-theme="light"] .modes [aria-pressed="true"],
-html[data-theme="light"] .indexMode .active {
-  background: var(--color-chartreuse);
-}
-html[data-theme="light"] .indexMode .active {
-  /* Bleed the highlight without moving the number, title or arrow. */
-  box-shadow:
-    -0.25em 0 var(--color-chartreuse),
-    0.25em 0 var(--color-chartreuse);
-}
-@media (max-width: 1050px) {
-  .indexMode .workHead h2 {
-    max-width: calc(100% - 92px);
-  }
 }
