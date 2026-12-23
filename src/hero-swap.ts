@@ -232,15 +232,12 @@ function controller(hero: HTMLElement) {
       !CSS.supports("clip-path", 'path("M0 0 H1 V1 Z")')
     ) {
       document.documentElement.dataset.theme = theme;
-      if (box.bottom <= 0)
-        window.scrollBy({
-          top: hero.getBoundingClientRect().bottom - box.bottom,
-          behavior: "instant",
-        });
       sync();
       return;
     }
-    wipe = startWipe(theme, sync);
+    wipe = startWipe(theme, sync, () => {
+      wipe = undefined;
+    });
   }
   function leave(go: () => void) {
     if (motion.matches || hero.getBoundingClientRect().bottom < 48)
@@ -333,7 +330,7 @@ function controller(hero: HTMLElement) {
     leave,
     stop,
     cancel: () => {
-      if (id === "hero-exit") stop();
+      if (id === "hero-exit" || wipe?.active) stop();
     },
   };
 }

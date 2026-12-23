@@ -1,0 +1,37 @@
+project 0 /_next/image?url=%2Fimages%2Fprojects%2Fmeximodo%2Fcover.webp&w=3840&q=75
+project 1 /_next/image?url=%2Fimages%2Fprojects%2Fstonecrop%2Fcover.webp&w=3840&q=75
+project 2 /_next/image?url=%2Fimages%2Fprojects%2Fstepping-stones%2Fcover.webp&w=3840&q=75
+project 3 /_next/image?url=%2Fimages%2Fprojects%2Flogos%2Fcover.webp&w=3840&q=75
+project 4 next/image?url=%2Fimages%2Fprojects%2Fpersonal-projects%2Fcover.webp&w=3840&q=75
+project 5 /_next/image?url=%2Fimages%2Fprojects%2Fblaseball%2Fcover.webp&w=3840&q=75
+reversed 0.1
+dark settled
+reversed 0.25
+dark settled
+reversed 0.5
+dark settled
+reversed 0.75
+dark settled
+reversed 0.96
+dark settled
+2 Enter
+dark settled
+3 Space
+light settled
+dark settled
+5 mouse
+light settled
+dark settled
+2 tap
+dark settled
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForFunction: Timeout 5500ms exceeded.
+    at /private/tmp/tiff021.W3NoxY/inputs.cjs.bak:22:30 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.0

@@ -235,7 +235,9 @@ sup {
   margin-left: auto;
   opacity: 0;
   translate: -12px;
-  transition: all 0.22s var(--ease);
+  transition:
+    opacity 0.22s var(--ease),
+    translate 0.22s var(--ease);
   width: 1.55em;
 }
 .rows [class*="index-"] {
@@ -998,10 +1000,14 @@ dialog section {
   color: var(--accent);
 }
 .themeButton .night,
-html:is([data-intent="light"],[data-theme="light"]:not([data-intent])) .themeButton .day {
+html:is([data-intent="light"], [data-theme="light"]:not([data-intent]))
+  .themeButton
+  .day {
   display: none;
 }
-html:is([data-intent="light"],[data-theme="light"]:not([data-intent])) .themeButton .night {
+html:is([data-intent="light"], [data-theme="light"]:not([data-intent]))
+  .themeButton
+  .night {
   display: block;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -1052,7 +1058,10 @@ html[data-theme="light"] .indexMode .active {
   background: var(--color-chartreuse);
 }
 html[data-theme="light"] .indexMode .active {
-  padding-inline: 0.25em;
+  /* Bleed the highlight without moving the number, title or arrow. */
+  box-shadow:
+    -0.25em 0 var(--color-chartreuse),
+    0.25em 0 var(--color-chartreuse);
 }
 @media (max-width: 1050px) {
   .indexMode .workHead h2 {

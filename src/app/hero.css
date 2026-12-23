@@ -54,8 +54,8 @@ html[data-theme="light"] .masthead nav {
   gap: 1.7vw;
 }
 .hero {
-  --dark-height: 36.55vw;
-  --light-height: 33.55vw;
+  /* Both root snapshots must put Work on the same baseline. */
+  --stage-height: 35.25vw;
   --photo-width: 74.69vw;
   --photo-x: -12.25vw;
   --photo-y: max(0.9vw, calc(35px - 1.5vw));
@@ -69,13 +69,13 @@ html[data-theme="light"] .masthead nav {
   --paper-turn: -9deg;
   --orbit-width: 53vw;
   --orbit-y: 9vw;
-  --arrow-width: 24.4vw;
+  --arrow-width: 22.1vw;
   --photo-tone: brightness(1.035) saturate(0.96);
   --print-tone: grayscale(1) contrast(1.055) brightness(1.105) sepia(0.11);
   --lime: #caff30;
   --fiber: url("/images/brand/fiber.svg");
   position: relative;
-  height: var(--dark-height);
+  height: var(--stage-height);
   isolation: isolate;
   color: var(--lime);
   background: #0d0611;
@@ -118,7 +118,7 @@ html[data-theme="light"] .masthead nav {
   width: var(--paper-width);
   height: var(--paper-height);
   left: 48.1%;
-  top: 7.7vw;
+  top: 8.45vw;
   rotate: var(--paper-turn);
   background:
     linear-gradient(104deg, #d7a9e7, #cf9edf 76%, #d3a4e4), var(--fiber);
@@ -226,7 +226,7 @@ html[data-theme="light"] .masthead nav {
 .rear {
   width: 44%;
   left: 43.4%;
-  top: 9.5vw;
+  top: 10.15vw;
 }
 .front {
   width: 31%;
@@ -239,8 +239,7 @@ html[data-theme="light"] .hero {
   --photo-y: 0.25vw;
   --sign-width: 34vw;
   --sign-x: 8.15vw;
-  --sign-y: 4.27vw;
-  height: var(--light-height);
+  --sign-y: 5vw;
   background: var(--color-ivory);
   border-bottom: 2px solid transparent;
 }
@@ -283,10 +282,10 @@ html[data-theme="light"] .stage {
     --sign-width: 37vw;
   }
   html[data-theme="light"] .hero {
-    --sign-y: calc(var(--mast-height) + 6px);
+    --sign-y: calc(var(--mast-height) + 9px);
     --sign-width: min(
       34vw,
-      calc((var(--light-height) - var(--sign-y) - 1.7vw) * 1.19)
+      calc((var(--stage-height) - var(--sign-y) - 1.7vw) * 1.19)
     );
   }
   #top.masthead nav {
@@ -305,8 +304,7 @@ html[data-theme="light"] .stage {
 @media (min-width: 701px) and (max-width: 960px) {
   .hero {
     --photo-y: 3.6vw;
-    --dark-height: 39vw;
-    --light-height: 36vw;
+    --stage-height: 37.5vw;
     --sign-y: 38px;
     --sign-width: 35vw;
     --arrow-width: 22vw;
@@ -332,8 +330,7 @@ html[data-theme="light"] .stage {
     width: clamp(48px, 13vw, 70px);
   }
   .hero {
-    --dark-height: 120vw;
-    --light-height: 120vw;
+    --stage-height: 120vw;
     --photo-width: 117vw;
     --photo-x: -10vw;
     --photo-y: 1.5vw;
@@ -428,8 +425,7 @@ html[data-theme="light"] .stage {
 /* In a short phone landscape retain compact controls, with a horizontal poster. */
 @media (max-width: 700px) and (min-width: 520px) and (max-height: 450px) {
   .hero {
-    --dark-height: 49vw;
-    --light-height: 49vw;
+    --stage-height: 49vw;
     --sign-width: 39vw;
     --sign-x: 53vw;
     --sign-y: 10vw;

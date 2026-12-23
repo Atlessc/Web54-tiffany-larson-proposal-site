@@ -1,0 +1,27 @@
+161.0.8219.4 {
+  JSEventListeners: 345,
+  LayoutCount: 0,
+  RecalcStyleCount: 0,
+  LayoutDuration: 0,
+  ScriptDuration: 0,
+  TaskDuration: 0.004674,
+  JSHeapUsedSize: 3438944
+}
+false {"samples":[[16,949,"light",398,0,"auto"],[17,967,"dark",398,0,"auto"],[17,967,"light",398,0,"auto"],[16,967,"dark",398,0,"auto"],[17,967,"light",398,0,"auto"],[17,950,"dark",398,0,"auto"],[17,967,"light",398,0,"auto"],[17,966,"dark",398,0,"auto"],[18,967,"light",398,0,"auto"],[17,967,"dark",398,0,"auto"],[17,967,"light",398,0,"auto"],[17,950,"dark",398,0,"auto"],[17,966,"light",398,0,"auto"],[17,951,"dark",398,0,"auto"],[17,967,"light",398,0,"auto"],[17,966,"dark",398,0,"auto"],[17,967,"light",398,0,"auto"],[17,950,"dark",398,0,"auto"],[16,967,"light",398,0,"auto"],[16,949,"dark",398,0,"auto"]],"long":[],"median":16.69999999999891,"p95":16.799999999999272} {
+  JSEventListeners: 345,
+  LayoutCount: 140,
+  RecalcStyleCount: 1214,
+  LayoutDuration: 0.009553,
+  ScriptDuration: 0.012562,
+  TaskDuration: 0.370604,
+  JSHeapUsedSize: 3598780
+} []
+true {"samples":[[23,506,"dark",398,0,"auto"],[16,499,"dark",398,0,"auto"],[16,484,"dark",398,0,"auto"],[16,500,"dark",398,0,"auto"],[17,483,"dark",398,0,"auto"],[17,483,"dark",398,0,"auto"],[18,484,"dark",398,0,"auto"],[17,483,"dark",398,0,"auto"],[16,483,"dark",398,0,"auto"],[16,483,"dark",398,0,"auto"],[17,500,"dark",398,0,"auto"],[17,500,"dark",398,0,"auto"],[17,483,"dark",398,0,"auto"],[17,483,"dark",398,0,"auto"],[16,500,"dark",398,0,"auto"],[17,484,"dark",398,0,"auto"],[16,500,"dark",398,0,"auto"],[17,483,"dark",398,0,"auto"],[17,483,"dark",398,0,"auto"],[17,484,"dark",398,0,"auto"]],"long":[],"median":16.700000000000728,"p95":16.799999999999272} {
+  JSEventListeners: 345,
+  LayoutCount: 300,
+  RecalcStyleCount: 1861,
+  LayoutDuration: 0.023607,
+  ScriptDuration: 0.024965,
+  TaskDuration: 0.638106,
+  JSHeapUsedSize: 3610320
+} []

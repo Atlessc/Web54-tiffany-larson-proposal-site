@@ -1,0 +1,54 @@
+[
+  {
+    "mode": "baseline",
+    "xRange": [
+      780,
+      922
+    ],
+    "yRange": [
+      600,
+      850
+    ],
+    "sampleOffset": 40,
+    "meanAbsoluteError": 3.0043661971830984
+  },
+  {
+    "mode": "baseline",
+    "xRange": [
+      1090,
+      1182
+    ],
+    "yRange": [
+      600,
+      850
+    ],
+    "sampleOffset": 0,
+    "meanAbsoluteError": 0
+  },
+  {
+    "mode": "final",
+    "xRange": [
+      780,
+      922
+    ],
+    "yRange": [
+      600,
+      850
+    ],
+    "sampleOffset": 0,
+    "meanAbsoluteError": 0
+  },
+  {
+    "mode": "final",
+    "xRange": [
+      1090,
+      1182
+    ],
+    "yRange": [
+      600,
+      850
+    ],
+    "sampleOffset": 0,
+    "meanAbsoluteError": 0
+  }
+]

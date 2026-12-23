@@ -1,0 +1,20 @@
+▲ Next.js 16.5.3 (Turbopack)
+- Local:         http://127.0.0.1:4251
+- Network:       http://127.0.0.1:4251
+✓ Ready in 173ms
+✓ Running next.config.ts took 18ms
+
+ GET / 200 in 186ms (next.js: 68ms, application-code: 118ms)
+ GET / 200 in 26ms (next.js: 0.9ms, application-code: 25ms)
+ GET / 200 in 22ms (next.js: 0.5ms, application-code: 21ms)
+ GET /about 200 in 22ms (next.js: 5ms, application-code: 17ms)
+ GET /contact 200 in 18ms (next.js: 5ms, application-code: 13ms)
+ GET / 200 in 14ms (next.js: 0.8ms, application-code: 13ms)
+ GET /home/meximodo 200 in 220ms (next.js: 5ms, generate-params: 199ms, application-code: 16ms)
+✓ Compiled in 19ms
+✓ Compiled in 15ms
+✓ Compiled in 14ms
+ GET / 200 in 14ms (next.js: 1.8ms, application-code: 12ms)
+✓ Compiled in 13ms
+ GET / 200 in 14ms (next.js: 1.2ms, application-code: 12ms)
+[?25h
