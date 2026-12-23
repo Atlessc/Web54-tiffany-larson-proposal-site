@@ -1,0 +1,19 @@
+161.0.8219.4 {
+  JSEventListeners: 371,
+  LayoutCount: 0,
+  RecalcStyleCount: 0,
+  LayoutDuration: 0,
+  ScriptDuration: 0,
+  TaskDuration: 0.000025,
+  JSHeapUsedSize: 4430504
+}
+{"res":[{"i":0,"latency":5.400000095367432,"theme":"light","nodes":398,"playing":0,"transform":"none"},{"i":1,"latency":3.9000000953674316,"theme":"dark","nodes":398,"playing":0,"transform":"none"},{"i":2,"latency":3,"theme":"light","nodes":398,"playing":0,"transform":"none"},{"i":3,"latency":2.5,"theme":"dark","nodes":398,"playing":0,"transform":"none"},{"i":4,"latency":3.1999998092651367,"theme":"light","nodes":398,"playing":0,"transform":"none"},{"i":5,"latency":2.5,"theme":"dark","nodes":398,"playing":0,"transform":"none"},{"i":6,"latency":2.4000000953674316,"theme":"light","nodes":398,"playing":0,"transform":"none"},{"i":7,"latency":1.9000000953674316,"theme":"dark","nodes":398,"playing":0,"transform":"none"},{"i":8,"latency":3,"theme":"light","nodes":398,"playing":0,"transform":"none"},{"i":9,"latency":3.299999713897705,"theme":"dark","nodes":398,"playing":0,"transform":"none"},{"i":10,"latency":2.5,"theme":"light","nodes":398,"playing":0,"transform":"none"},{"i":11,"latency":3.6999998092651367,"theme":"dark","nodes":398,"playing":0,"transform":"none"},{"i":12,"latency":2.4000000953674316,"theme":"light","nodes":398,"playing":0,"transform":"none"},{"i":13,"latency":2.3000001907348633,"theme":"dark","nodes":398,"playing":0,"transform":"none"},{"i":14,"latency":3.6999998092651367,"theme":"light","nodes":398,"playing":0,"transform":"none"},{"i":15,"latency":2.1999998092651367,"theme":"dark","nodes":398,"playing":0,"transform":"none"},{"i":16,"latency":2.9000000953674316,"theme":"light","nodes":398,"playing":0,"transform":"none"},{"i":17,"latency":3.0999999046325684,"theme":"dark","nodes":398,"playing":0,"transform":"none"},{"i":18,"latency":2.5999999046325684,"theme":"light","nodes":398,"playing":0,"transform":"none"},{"i":19,"latency":1.6000003814697266,"theme":"dark","nodes":398,"playing":0,"transform":"none"}],"long":[],"frames":1371,"median":16.699999999999818,"p95":16.799999999999272}
+{
+  JSEventListeners: 374,
+  LayoutCount: 1295,
+  RecalcStyleCount: 1295,
+  LayoutDuration: 0.083907,
+  ScriptDuration: 0.035065,
+  TaskDuration: 1.206906,
+  JSHeapUsedSize: 3889200
+}

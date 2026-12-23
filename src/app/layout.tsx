@@ -1,5 +1,6 @@
 import "@fontsource-variable/space-grotesk";
 import "./globals.css";
+import "./hero.css";
 import { Nav, Social } from "@/nav";
 import { Arrow, Mark } from "@/brand";
 import Link from "next/link";
@@ -19,15 +20,25 @@ export const metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body className="flex-col content-between">
+        {/* Parser-only, static HTML. Resolve the preference before any visible
+            markup, even if framework chunks are delayed. Client remounts
+            must preserve the active theme and never re-run the bootstrap. */}
+        <span
+          hidden
+          data-theme-bootstrap=""
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("tiffany-theme")==="light")document.documentElement.dataset.theme="light"}catch{}`,
+            __html: `<script>
+              { const rootTheme = document.documentElement.dataset;
+              try { if (localStorage.getItem("tiffany-theme") === "light") rootTheme.theme = "light" } catch {}
+              if (location.pathname === "/" && !location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+                rootTheme.opening = "pending";
+                setTimeout(() => { if (rootTheme.opening) rootTheme.opening = "expired" }, 900);
+              }
+            }</script>`,
           }}
         />
-      </head>
-      <body className="flex-col content-between">
         <div>
           <a className="skip" href="#main">
             Skip to content

@@ -39,55 +39,73 @@ test("light theme accessibility and reflow", async ({ page }) => {
   }
 });
 
-test("portrait and signature swap smoothly and respect reduced motion", async ({
+test("wipe reveals stationary compositions from opposite edges and respects reduced motion", async ({
   page,
 }) => {
-  await page.addInitScript(() => sessionStorage.setItem("seenSignature", "1"));
   await page.goto("/");
   const button = page.locator(".themeButton");
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 850 });
-    const positions = () =>
-      page.evaluate(
-        (axis) =>
-          [".photo", ".hero h1"].map(
-            (sel) => document.querySelector(sel)!.getBoundingClientRect()[axis],
-          ),
-        width > 700 ? ("x" as const) : ("y" as const),
+    for (const target of ["light", "dark"]) {
+      await button.click();
+      await page.waitForFunction(() =>
+        document.getAnimations().some((a) => a.id === "hero-wipe"),
       );
-    const start = await positions();
-    await button.click();
-    const count = await page.evaluate(() => {
-      const animations = document
-        .getAnimations()
-        .filter((a) => a.id === "hero-swap");
-      animations.forEach((a) => {
-        a.pause();
-        a.currentTime = 300;
+      const info = await page.evaluate(() => {
+        const track = document
+          .getAnimations()
+          .find((a) => a.id === "hero-wipe")!;
+        const effect = track.effect as KeyframeEffect;
+        const poses = effect.getKeyframes();
+        const mid = String(poses[Math.floor(poses.length / 2)].clipPath);
+        const position = () =>
+          [".photo", ".hero h1"].map(
+            (sel) => document.querySelector(sel)!.getBoundingClientRect().x,
+          );
+        track.pause();
+        track.currentTime = 220;
+        const before = position();
+        track.currentTime = 620;
+        const after = position();
+        track.finish();
+        return { before, after, mid, layer: effect.pseudoElement };
       });
-      return animations.length;
-    });
-    expect(count).toBeGreaterThanOrEqual(2);
-    const mid = await positions();
-    await page.evaluate(() =>
-      document
-        .getAnimations()
-        .filter((a) => a.id === "hero-swap")
-        .forEach((a) => a.finish()),
-    );
-    const end = await positions();
-    expect(mid[0]).toBeGreaterThan(start[0]);
-    expect(mid[0]).toBeLessThan(end[0]);
-    expect(mid[1]).toBeLessThan(start[1]);
-    expect(mid[1]).toBeGreaterThan(end[1]);
-    await button.click();
-    await expect.poll(positions).toEqual(start);
+      expect(info.layer).toBe("::view-transition-new(root)");
+      expect(info.before).toEqual(info.after);
+      expect(info.mid).toContain("C");
+      expect(info.mid.replaceAll(" ", "")).toContain(
+        "M" + (target === "light" ? -2 : width + 2),
+      );
+      await expect(page.locator("html")).not.toHaveAttribute(
+        "data-intent",
+        /.+/,
+      );
+      await expect(page.locator("html")).toHaveAttribute("data-theme", target);
+    }
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
   await button.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   expect(
     await page.evaluate(() =>
-      document.getAnimations().some((a) => a.id === "hero-swap"),
+      document.getAnimations().some((a) => a.id === "hero-wipe"),
     ),
   ).toBe(false);
+});
+
+test("a pointer click mid-wipe reverses the same edge", async ({ page }) => {
+  await page.goto("/");
+  const button = page.locator(".themeButton");
+  await button.click();
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .some((a) => a.id === "hero-wipe" && Number(a.currentTime) > 280),
+  );
+  const box = await button.boundingBox();
+  if (!box) throw Error("toggle not found");
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(button).toHaveAccessibleName("Switch to light mode");
+  await expect(page.locator("html")).not.toHaveAttribute("data-intent", /.+/);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });

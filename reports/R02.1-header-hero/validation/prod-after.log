@@ -1,0 +1,12 @@
+.themeButton
+#top a[href="/about"]
+#top a[href="/contact"]
+#top .identity
+.themeButton
+a[href^="/home/"]
+.themeButton
+.themeButton
+.themeButton
+.themeButton
+#top .toggle
+done light

@@ -1,6 +1,7 @@
 "use client";
 import { ThemeToggle } from "./theme";
-import { usePathname } from "next/navigation";
+import { exitHome, cancelExit } from "./hero-swap";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useRef } from "react";
 import { Mark, Signature } from "./brand";
@@ -24,6 +25,7 @@ export function Social() {
   );
 }
 export function Nav() {
+  const router = useRouter();
   const path = usePathname(),
     dialog = useRef<HTMLDialogElement>(null);
   function items(mobile = false) {
@@ -33,6 +35,14 @@ export function Nav() {
         href={url}
         aria-current={path === url.split("#")[0] ? "page" : undefined}
         onClick={() => dialog.current?.close()}
+        onNavigate={(e) => {
+          if (path !== "/") return;
+          if (!i) {
+            cancelExit();
+            return;
+          }
+          if (exitHome(() => router.push(url))) e.preventDefault();
+        }}
       >
         {mobile ? (
           <>
@@ -51,16 +61,37 @@ export function Nav() {
   }
   return (
     <>
-      <header id="top">
-        <Link href="/" className="identity">
+      <header id="top" className={path === "/" ? "masthead" : undefined}>
+        <Link
+          href="/"
+          className="identity"
+          onNavigate={cancelExit}
+          aria-label={
+            path === "/" ? "Tiffany Larson — Graphic Designer" : undefined
+          }
+        >
           {path === "/" ? (
             <>
               <span className="compact">
                 <Signature />
               </span>
               <span className="descriptor">
-                <Mark id="initial-t" /> Tiffany Larson <span>/</span> Graphic
-                Designer
+                <svg
+                  className="pressMark"
+                  width="42"
+                  height="36"
+                  viewBox="0 0 50 42"
+                  aria-hidden
+                >
+                  <path
+                    fill="currentColor"
+                    d="M19 1Q23 -2 24 4L26 16L41 4Q46 2 44 7L30 18L48 19Q52 20 47 23L29 22L43 32Q43 37 39 34L27 26L30 40Q27 43 25 39L22 26L6 37Q1 36 6 32L19 22L1 23Q-1 19 3 19L18 18L6 9Q6 5 10 8L22 16Z"
+                  />
+                </svg>
+                <span className="nameplate">
+                  Tiffany Larson <span>/</span>
+                </span>{" "}
+                Graphic Designer
               </span>
             </>
           ) : (
@@ -69,7 +100,7 @@ export function Nav() {
         </Link>
         <nav>
           {items()}
-          <Social />
+          {path !== "/" && <Social />}
         </nav>
         <ThemeToggle />
         <button

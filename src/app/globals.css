@@ -163,62 +163,6 @@ footer {
 body:has(.contactPage) .invite {
   display: none;
 }
-.hero {
-  position: relative;
-  height: 40vw;
-  color: var(--accent);
-  overflow: hidden;
-  background: var(--bg);
-  border-bottom: 1px solid var(--rule);
-}
-.photo {
-  position: absolute;
-  top: 0;
-  left: -4%;
-  width: 57.5%;
-  aspect-ratio: 760/764;
-}
-.orbit {
-  position: absolute;
-  width: 52%;
-  top: 14%;
-  left: -3%;
-  rotate: -6deg;
-}
-.hero h1 {
-  position: absolute;
-  width: 42%;
-  top: 4%;
-  left: 51%;
-  transition: transform 0.5s var(--ease);
-}
-.signature {
-  clip-path: url(#reveal);
-  width: 100%;
-}
-.hero h1 span {
-  position: absolute;
-  bottom: 2%;
-  left: 51%;
-  text-transform: uppercase;
-  letter-spacing: 0.25em;
-  font-size: 1.55vw;
-  line-height: 1.08;
-  text-align: center;
-}
-.gesture {
-  position: absolute;
-  width: 39%;
-  right: 4%;
-  bottom: -1%;
-  pointer-events: none;
-}
-.spark {
-  position: absolute;
-  width: 4%;
-  left: 44%;
-  top: 18%;
-}
 #work {
   padding: 3vw var(--pad) 6vw;
   display: grid;
@@ -762,36 +706,6 @@ dialog section {
   .identity .initial-t {
     width: 1.55em;
   }
-  .hero {
-    height: 120vw;
-  }
-  .photo {
-    left: 7%;
-    width: 86%;
-    mask-image: linear-gradient(black 53%, transparent 77%);
-  }
-  .orbit {
-    width: 104%;
-    top: 10%;
-  }
-  .hero h1 {
-    width: 72%;
-    left: 19%;
-    top: 46%;
-  }
-  .hero h1 span {
-    font-size: 2.65vw;
-  }
-  .gesture {
-    bottom: 0;
-    width: 50%;
-    right: 1%;
-  }
-  .spark {
-    width: 9%;
-    left: 9%;
-    top: 20%;
-  }
   #work {
     display: flex;
     flex-direction: column;
@@ -955,9 +869,6 @@ dialog section {
     }
   }
   @media (hover: hover) and (pointer: fine) {
-    .hero h1:hover {
-      transform: rotate(-1deg) scale(1.015);
-    }
     .piece {
       cursor: zoom-in;
     }
@@ -968,10 +879,6 @@ dialog section {
     transition: none !important;
     animation: none !important;
   }
-}
-.hero h1 span {
-  bottom: 6%;
-  left: 46%;
 }
 .bio figure svg {
   scale: 1.095;
@@ -986,18 +893,6 @@ dialog section {
   }
   .indexMode .rows a:nth-child(3) span {
     font-size: 0.85em;
-  }
-  .hero h1 {
-    top: 2%;
-  }
-}
-@media (max-width: 700px) {
-  .hero h1 {
-    top: 44%;
-  }
-  .gesture {
-    width: 61%;
-    right: 2%;
   }
 }
 .bio {
@@ -1103,10 +998,10 @@ dialog section {
   color: var(--accent);
 }
 .themeButton .night,
-html[data-theme="light"] .themeButton .day {
+html:is([data-intent="light"],[data-theme="light"]:not([data-intent])) .themeButton .day {
   display: none;
 }
-html[data-theme="light"] .themeButton .night {
+html:is([data-intent="light"],[data-theme="light"]:not([data-intent])) .themeButton .night {
   display: block;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -1152,47 +1047,6 @@ html:not([data-theme="light"]) .personal-projects .piece {
 html[data-theme="light"] body {
   --error: #82112e;
 }
-html[data-theme="light"] .hero {
-  background: var(--bg) radial-gradient(#29173313 0.7px, transparent 0.9px) 0
-    0 / 4px 4px;
-}
-html[data-theme="light"] .hero h1 {
-  left: 5%;
-}
-html[data-theme="light"] .signature {
-  filter: brightness(0) drop-shadow(0.36vw 0.44vw 0 var(--color-chartreuse));
-}
-html[data-theme="light"] .photo {
-  left: auto;
-  right: -1%;
-  filter: grayscale(1);
-}
-.hero:before {
-  opacity: 0;
-  content: "";
-  position: absolute;
-  right: 5%;
-  top: 19%;
-  width: 42%;
-  height: 69%;
-  background: var(--color-lavender);
-  rotate: -10deg;
-}
-html[data-theme="light"] .hero:before {
-  opacity: 1;
-}
-html[data-theme="light"] .orbit {
-  left: auto;
-  right: -1%;
-  color: var(--color-chartreuse);
-  rotate: 4deg;
-}
-html[data-theme="light"] .gesture {
-  right: 50%;
-}
-html[data-theme="light"] .spark {
-  left: 48%;
-}
 html[data-theme="light"] .modes [aria-pressed="true"],
 html[data-theme="light"] .indexMode .active {
   background: var(--color-chartreuse);
@@ -1200,61 +1054,8 @@ html[data-theme="light"] .indexMode .active {
 html[data-theme="light"] .indexMode .active {
   padding-inline: 0.25em;
 }
-@media (max-width: 700px) {
-  html[data-theme="light"] .hero h1 {
-    left: 14%;
-    top: 3%;
-  }
-  .hero:before {
-    width: 86%;
-    height: 43%;
-    top: 55%;
-  }
-  html[data-theme="light"] .photo {
-    right: 6%;
-    top: 55%;
-    mask-image: linear-gradient(black 63%, transparent 85%);
-  }
-  html[data-theme="light"] .orbit {
-    top: 53%;
-  }
-  html[data-theme="light"] .gesture {
-    opacity: 0;
-  }
-  html[data-theme="light"] .spark {
-    left: 7%;
-    top: 49%;
-  }
-}
 @media (max-width: 1050px) {
   .indexMode .workHead h2 {
     max-width: calc(100% - 92px);
-  }
-}
-@media (max-width: 700px) {
-  .hero:before {
-    rotate: 0deg;
-    clip-path: polygon(2% 0, 100% 0, 96% 89%, 0 100%);
-  }
-  html[data-theme="light"] .orbit {
-    top: 60%;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero {
-    transition:
-      background-color 560ms ease,
-      color 480ms ease;
-  }
-  .hero:before {
-    transition: opacity 540ms ease;
-  }
-  .hero .photo,
-  .hero .signature {
-    transition: filter 600ms var(--ease);
-  }
-  .hero .gesture {
-    transition: opacity 280ms ease;
   }
 }

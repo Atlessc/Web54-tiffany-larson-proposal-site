@@ -1,0 +1,511 @@
+/* The masthead and poster share a top edge. The stage clips the photograph,
+   while the brush tip uses the empty gutter immediately above the preview. */
+body:has(.masthead) {
+  --mast-inset: 2.55vw;
+  --mast-height: clamp(48px, 3.78vw, 84px);
+}
+#top.masthead {
+  position: absolute;
+  inset: 0 var(--mast-inset) auto;
+  margin: 0;
+  min-height: 0;
+  height: var(--mast-height);
+  padding: 0;
+  border: none;
+  font-size: clamp(15px, 1.41vw, 32px);
+  font-weight: 550;
+  gap: 1.2vw;
+}
+.masthead .nameplate {
+  display: inline-flex;
+  gap: 1em;
+}
+.masthead .pressMark {
+  display: none;
+}
+.masthead .themeButton svg {
+  width: clamp(19px, 1.55vw, 32px);
+}
+.masthead nav a {
+  min-width: 44px;
+  justify-content: center;
+}
+#top.masthead nav .swash {
+  bottom: 4%;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.23s var(--ease);
+}
+#top.masthead nav a:is(:hover, :focus-visible) .swash {
+  clip-path: inset(0);
+}
+html[data-theme="light"] .masthead {
+  font-weight: 700;
+  font-size: clamp(15px, 1.67vw, 38px);
+  letter-spacing: -0.045em;
+}
+html[data-theme="light"] .nameplate {
+  display: none;
+}
+html[data-theme="light"] .pressMark {
+  display: block;
+  width: 1.8em;
+}
+html[data-theme="light"] .masthead nav {
+  gap: 1.7vw;
+}
+.hero {
+  --dark-height: 36.55vw;
+  --light-height: 33.55vw;
+  --photo-width: 74.69vw;
+  --photo-x: -12.25vw;
+  --photo-y: max(0.9vw, calc(35px - 1.5vw));
+  --sign-width: 37.65vw;
+  --sign-x: 51.9vw;
+  --sign-y: 1.22vw;
+  --offset-x: clamp(-7px, -1.55%, -2.7px);
+  --offset-y: clamp(4px, 2.45%, 9px);
+  --paper-width: 44.5vw;
+  --paper-height: 23vw;
+  --paper-turn: -9deg;
+  --orbit-width: 53vw;
+  --orbit-y: 9vw;
+  --arrow-width: 24.4vw;
+  --photo-tone: brightness(1.035) saturate(0.96);
+  --print-tone: grayscale(1) contrast(1.055) brightness(1.105) sepia(0.11);
+  --lime: #caff30;
+  --fiber: url("/images/brand/fiber.svg");
+  position: relative;
+  height: var(--dark-height);
+  isolation: isolate;
+  color: var(--lime);
+  background: #0d0611;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.sheet,
+.rule,
+.stock,
+.tape,
+.brush,
+.spark,
+.photo,
+.hero h1,
+.screen,
+.discipline {
+  position: absolute;
+}
+.stage > :not(h1),
+.hero .arrow {
+  pointer-events: none;
+}
+.sheet {
+  inset: 0;
+  background: #fff3e1 var(--fiber);
+  opacity: 0;
+}
+.rule {
+  top: var(--mast-height);
+  left: var(--mast-inset);
+  right: var(--mast-inset);
+  height: 1.5px;
+  background: var(--color-midnight);
+  opacity: 0;
+}
+.stock {
+  width: var(--paper-width);
+  height: var(--paper-height);
+  left: 48.1%;
+  top: 7.7vw;
+  rotate: var(--paper-turn);
+  background:
+    linear-gradient(104deg, #d7a9e7, #cf9edf 76%, #d3a4e4), var(--fiber);
+  background-blend-mode: multiply;
+  opacity: 0;
+}
+.tape {
+  right: -4.7%;
+  top: 21%;
+  width: 8.3%;
+  height: 39%;
+  rotate: -8deg;
+  opacity: 0.8;
+  background:
+    var(--fiber),
+    linear-gradient(46deg, #ebd5b2 42%, #d6bb9a 44%, #f6e5c7 45%, #e9ceaa 48%);
+  clip-path: polygon(
+    0 2%,
+    35% 0,
+    39% 2%,
+    93% 1%,
+    99% 0,
+    100% 97%,
+    93% 98%,
+    89% 99%,
+    82% 98%,
+    77% 100%,
+    73% 99%,
+    51% 100%,
+    47% 98%,
+    2% 100%
+  );
+}
+.hero .photo {
+  width: var(--photo-width);
+  aspect-ratio: 760/764;
+  left: var(--photo-x);
+  top: var(--photo-y);
+  transform-origin: 0 0;
+}
+.photo img {
+  filter: var(--photo-tone);
+}
+.cutout {
+  position: absolute;
+  inset: 0;
+}
+.screen {
+  inset: 0;
+  mask: url("/images/portrait/tiffany.svg") center/100% 100% no-repeat;
+  background: radial-gradient(circle, #211125 21%, transparent 33%) 0 0/3px 3px;
+  opacity: 0;
+  mix-blend-mode: multiply;
+}
+.hero h1 {
+  width: var(--sign-width);
+  left: var(--sign-x);
+  top: var(--sign-y);
+  transform-origin: 0 0;
+}
+.signatureHover {
+  position: relative;
+}
+.signature {
+  width: 100%;
+  display: block;
+}
+.keyInk {
+  opacity: 0;
+}
+.discipline {
+  bottom: 4%;
+  left: 49%;
+  font-size: 1.54vw;
+  letter-spacing: 0.225em;
+  line-height: 1.07;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+}
+.hero .night {
+  width: var(--orbit-width);
+  left: -0.32%;
+  top: var(--orbit-y);
+}
+.spark {
+  width: 5%;
+  left: 44.2%;
+  top: 5.3vw;
+}
+.spark.solo {
+  width: 4.6%;
+  left: 91.1%;
+  top: 18.8vw;
+}
+.hero .arrow {
+  width: var(--arrow-width);
+  right: 5.7%;
+  bottom: -2.51vw;
+}
+.rear,
+.front {
+  opacity: 0;
+}
+.rear {
+  width: 44%;
+  left: 43.4%;
+  top: 9.5vw;
+}
+.front {
+  width: 31%;
+  left: 63.4%;
+  bottom: 0;
+}
+html[data-theme="light"] .hero {
+  --photo-width: 56vw;
+  --photo-x: 36.1vw;
+  --photo-y: 0.25vw;
+  --sign-width: 34vw;
+  --sign-x: 8.15vw;
+  --sign-y: 4.27vw;
+  height: var(--light-height);
+  background: var(--color-ivory);
+  border-bottom: 2px solid transparent;
+}
+html[data-theme="light"] .hero:after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  inset-inline: var(--mast-inset);
+  border-bottom: 2px solid var(--color-midnight);
+}
+html[data-theme="light"]
+  .hero
+  :is(.sheet, .rule, .stock, .rear, .front, .keyInk) {
+  opacity: 1;
+}
+html[data-theme="light"] .hero :is(.arrow, .night, .discipline, .spark) {
+  opacity: 0;
+}
+html[data-theme="light"] .registration {
+  transform: translate(var(--offset-x), var(--offset-y));
+}
+.registration {
+  transform-box: fill-box;
+}
+html[data-theme="light"] .photo img {
+  filter: var(--print-tone);
+}
+html[data-theme="light"] .cutout {
+  filter: drop-shadow(1px 0 #fff4e2);
+}
+html[data-theme="light"] .screen {
+  opacity: 0.3;
+}
+html[data-theme="light"] .stage {
+  clip-path: polygon(0 0, 100% 0, 100% 96%, 0 100%);
+}
+@media (min-width: 701px) and (max-width: 1199px) {
+  .hero {
+    --sign-y: calc(43px - 1.75vw);
+    --sign-width: 37vw;
+  }
+  html[data-theme="light"] .hero {
+    --sign-y: calc(var(--mast-height) + 6px);
+    --sign-width: min(
+      34vw,
+      calc((var(--light-height) - var(--sign-y) - 1.7vw) * 1.19)
+    );
+  }
+  #top.masthead nav {
+    gap: 1.1vw;
+  }
+  #top.masthead {
+    gap: 0.4vw;
+  }
+  .masthead .themeButton {
+    margin-right: -7px;
+  }
+  .hero .arrow {
+    bottom: -2.25vw;
+  }
+}
+@media (min-width: 701px) and (max-width: 960px) {
+  .hero {
+    --photo-y: 3.6vw;
+    --dark-height: 39vw;
+    --light-height: 36vw;
+    --sign-y: 38px;
+    --sign-width: 35vw;
+    --arrow-width: 22vw;
+  }
+  html[data-theme="light"] .hero {
+    --photo-x: 33vw;
+    --photo-width: 58vw;
+    --photo-y: 4.2vw;
+  }
+  html[data-theme="light"] .masthead nav {
+    font-size: 14px;
+  }
+}
+@media (max-width: 700px) {
+  body:has(.masthead) {
+    --mast-inset: 4vw;
+    --mast-height: clamp(55px, 14vw, 74px);
+  }
+  #top.masthead {
+    gap: 0;
+  }
+  .masthead .mini {
+    width: clamp(48px, 13vw, 70px);
+  }
+  .hero {
+    --dark-height: 120vw;
+    --light-height: 120vw;
+    --photo-width: 117vw;
+    --photo-x: -10vw;
+    --photo-y: 1.5vw;
+    --sign-width: 71vw;
+    --sign-x: 14vw;
+    --sign-y: 53vw;
+    --orbit-width: 106vw;
+    --orbit-y: 15vw;
+    --arrow-width: 39vw;
+  }
+  .hero .night {
+    left: -4%;
+  }
+  .hero .cutout {
+    mask-image: linear-gradient(black 54%, transparent 64%);
+  }
+  .hero .arrow {
+    right: 1%;
+    bottom: -2vw;
+  }
+  .spark {
+    top: 23vw;
+    left: 9%;
+    width: 10%;
+  }
+  .spark.solo {
+    top: 73vw;
+    left: 88%;
+    width: 9%;
+  }
+  .discipline {
+    font-size: 2.8vw;
+  }
+  html[data-theme="light"] .hero {
+    --sign-width: 61vw;
+    --sign-x: 18vw;
+    --sign-y: calc(var(--mast-height) + 1.2vw);
+    --photo-width: 102vw;
+    --photo-x: 1vw;
+    --photo-y: max(63vw, calc(var(--sign-y) + 51.8vw));
+    --paper-width: 86vw;
+    --paper-height: 42vw;
+  }
+  .hero .stock {
+    left: 7vw;
+    top: 72vw;
+  }
+  .rear {
+    width: 93%;
+    left: 0;
+    top: 76vw;
+  }
+  .front {
+    width: 66%;
+    left: 32%;
+  }
+  html[data-theme="light"] .stage {
+    clip-path: polygon(0 0, 100% 0, 100% 98%, 0 100%);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .signatureHover {
+    transition: transform 0.42s var(--ease);
+  }
+  .signatureHover:hover {
+    transform: rotate(-0.65deg) scale(1.012);
+  }
+  .registration {
+    transition: translate 0.32s var(--ease);
+  }
+  html[data-theme="light"] .signatureHover:hover .registration {
+    translate: -1px 1px;
+  }
+  .spark {
+    transition: transform 0.36s var(--ease);
+    transform-origin: center;
+  }
+  .stage:has(.signatureHover:hover) .spark {
+    transform: rotate(7deg) scale(1.055);
+  }
+  .masthead .themeButton:focus-visible svg {
+    transform: rotate(24deg);
+  }
+  .pressMark {
+    transition: rotate 0.3s var(--ease);
+  }
+  .identity:hover .pressMark {
+    rotate: 15deg;
+  }
+}
+
+/* In a short phone landscape retain compact controls, with a horizontal poster. */
+@media (max-width: 700px) and (min-width: 520px) and (max-height: 450px) {
+  .hero {
+    --dark-height: 49vw;
+    --light-height: 49vw;
+    --sign-width: 39vw;
+    --sign-x: 53vw;
+    --sign-y: 10vw;
+    --photo-width: 82vw;
+    --photo-x: -14vw;
+    --photo-y: 3vw;
+    --orbit-width: 56vw;
+    --orbit-y: 16vw;
+    --arrow-width: 24vw;
+  }
+  .discipline {
+    font-size: 1.57vw;
+  }
+  .spark {
+    width: 5%;
+    left: 44%;
+    top: 12vw;
+  }
+  .spark.solo {
+    width: 5%;
+    left: 92%;
+    top: 29vw;
+  }
+  .hero .arrow {
+    right: 3%;
+  }
+  html[data-theme="light"] .hero {
+    --sign-width: 38vw;
+    --sign-x: 5vw;
+    --sign-y: 12vw;
+    --photo-width: 66vw;
+    --photo-x: 34vw;
+    --photo-y: 9vw;
+    --paper-width: 43vw;
+    --paper-height: 27vw;
+  }
+  .hero .stock {
+    left: 48%;
+    top: 17vw;
+  }
+  .rear {
+    width: 47%;
+    left: 42%;
+    top: 19vw;
+  }
+  .front {
+    width: 33%;
+    left: 64%;
+  }
+}
+
+/* Match the opening pose until WAAPI takes over. The parser sets this flag
+   only for motion-enabled home loads and expires it if hydration stalls. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-opening="pending"]
+    .hero
+    :is(h1, .brush, .spark, .stock, .rule, .screen) {
+    visibility: hidden;
+  }
+  html[data-opening="pending"] .cutout {
+    opacity: 0.24;
+    transform: translate(-3%, 1%) scale(1.035);
+  }
+  html[data-opening="pending"][data-theme="light"] .cutout {
+    transform: translate(3%, 4%) rotate(2deg);
+  }
+}
+
+/* Show the two complete viewport renders at natural size. Only the incoming
+   render is clipped, so the seam never needs a stroke or a crossfade. */
+html[data-intent]::view-transition {
+  pointer-events: none;
+}
+html[data-intent]::view-transition-group(root),
+html[data-intent]::view-transition-old(root),
+html[data-intent]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

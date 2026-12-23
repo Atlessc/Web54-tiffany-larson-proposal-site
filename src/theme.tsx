@@ -15,12 +15,14 @@ export function ThemeToggle() {
   useEffect(syncChrome, [path]);
   function toggle() {
     const root = document.documentElement;
-    const theme = root.dataset.theme === "light" ? "dark" : "light";
-    swapTheme(theme);
+    const theme =
+      (root.dataset.intent ?? root.dataset.theme) === "light"
+        ? "dark"
+        : "light";
+    swapTheme(theme, syncChrome);
     try {
       localStorage.setItem("tiffany-theme", theme);
     } catch {}
-    syncChrome();
   }
   return (
     <button type="button" className="themeButton" onClick={toggle}>

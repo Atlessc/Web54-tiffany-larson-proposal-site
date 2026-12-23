@@ -1,0 +1,24 @@
+info %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+log [HMR] connected
+info %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+log [HMR] connected
+.themeButton
+info %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+log [HMR] connected
+#top a[href="/about"]
+#top a[href="/contact"]
+#top .identity
+.themeButton
+a[href^="/home/"]
+.themeButton
+.themeButton
+.themeButton
+.themeButton
+#top .toggle
+HMR src/nav.tsx
+log [Fast Refresh] rebuilding
+log [Fast Refresh] done in 8ms
+log [Fast Refresh] rebuilding
+log [Fast Refresh] done in 5ms
+HMR src/app/layout.tsx
+done light

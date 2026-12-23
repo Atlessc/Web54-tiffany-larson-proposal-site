@@ -1,0 +1,81 @@
+
+> web54-tiffany-larson-proposal@0.1.0 test:e2e
+> playwright test
+
+[WebServer] (node:99305) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 54 tests using 3 workers
+
+(node:99308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:99307) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:99306) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/hero-refinement.spec.ts:4:3 › first visible poster before hydration with storage light (226ms)
+  ✓   4 [chromium] › tests/hero-refinement.spec.ts:4:3 › first visible poster before hydration with storage dark (139ms)
+  ✓   5 [chromium] › tests/hero-refinement.spec.ts:4:3 › first visible poster before hydration with storage blocked (167ms)
+  ✓   6 [chromium] › tests/hero-refinement.spec.ts:65:1 › reversals retain playheads, preserve geometry and release effects (2.2s)
+  ✓   2 [chromium] › tests/hero.spec.ts:3:1 › poster mounts once and survives interrupted swaps, resize and history (2.8s)
+  ✓   7 [chromium] › tests/hero-refinement.spec.ts:114:1 › offscreen theme switch preserves Work position (240ms)
+  ✓   8 [chromium] › tests/hero.spec.ts:67:1 › poster controls stay exposed across artboards (618ms)
+  ✓  10 [chromium] › tests/hero.spec.ts:112:1 › the static dark poster and destination links work without scripts (133ms)
+  ✓  11 [chromium] › tests/hero.spec.ts:128:1 › a newer header action supersedes an exit while the artwork is still moving (714ms)
+  ✓   9 [chromium] › tests/hero-refinement.spec.ts:134:1 › a stalled bundle releases the opening pose and never rewinds the poster (1.4s)
+(node:99344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  12 [chromium] › tests/theme.spec.ts:3:1 › theme follows navigation and reloads, even on mobile (1.0s)
+  ✓  14 [chromium] › tests/theme.spec.ts:23:1 › light theme accessibility and reflow (1.0s)
+  ✓  13 [firefox] › tests/hero-refinement.spec.ts:4:3 › first visible poster before hydration with storage light (1.1s)
+  ✓  16 [firefox] › tests/hero-refinement.spec.ts:4:3 › first visible poster before hydration with storage dark (370ms)
+  ✓  17 [firefox] › tests/hero-refinement.spec.ts:4:3 › first visible poster before hydration with storage blocked (326ms)
+  ✓  15 [chromium] › tests/theme.spec.ts:42:1 › portrait and signature swap smoothly and respect reduced motion (3.1s)
+(node:99379) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  18 [firefox] › tests/hero-refinement.spec.ts:65:1 › reversals retain playheads, preserve geometry and release effects (2.7s)
+  ✓  20 [firefox] › tests/hero-refinement.spec.ts:114:1 › offscreen theme switch preserves Work position (499ms)
+  ✓   3 [chromium] › tests/site.spec.ts:22:1 › accessibility and route integrity (11.3s)
+  ✓  21 [firefox] › tests/hero-refinement.spec.ts:134:1 › a stalled bundle releases the opening pose and never rewinds the poster (1.6s)
+  ✓  19 [firefox] › tests/hero.spec.ts:3:1 › poster mounts once and survives interrupted swaps, resize and history (3.9s)
+  ✓  24 [firefox] › tests/hero.spec.ts:67:1 › poster controls stay exposed across artboards (1.6s)
+  ✓  25 [firefox] › tests/hero.spec.ts:112:1 › the static dark poster and destination links work without scripts (296ms)
+  ✓  26 [firefox] › tests/hero.spec.ts:128:1 › a newer header action supersedes an exit while the artwork is still moving (1.1s)
+  ✓  22 [chromium] › tests/site.spec.ts:52:1 › menu, history and work (6.7s)
+  ✓  23 [firefox] › tests/site.spec.ts:22:1 › accessibility and route integrity (6.2s)
+  ✓  27 [firefox] › tests/theme.spec.ts:3:1 › theme follows navigation and reloads, even on mobile (1.6s)
+  ✓  29 [firefox] › tests/site.spec.ts:52:1 › menu, history and work (2.3s)
+  ✓  28 [chromium] › tests/site.spec.ts:93:1 › gallery, project navigation and copy (2.9s)
+  ✓  31 [firefox] › tests/site.spec.ts:93:1 › gallery, project navigation and copy (717ms)
+  ✓  30 [firefox] › tests/theme.spec.ts:23:1 › light theme accessibility and reflow (2.7s)
+  ✓  33 [firefox] › tests/site.spec.ts:117:1 › validation, error, retry and simulated delivery (1.7s)
+  ✓  35 [firefox] › tests/site.spec.ts:156:1 › local API demo and honeypot (44ms)
+(node:99488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  36 [webkit] › tests/hero-refinement.spec.ts:4:3 › first visible poster before hydration with storage light (664ms)
+  ✓  34 [firefox] › tests/theme.spec.ts:42:1 › portrait and signature swap smoothly and respect reduced motion (3.4s)
+  ✓  37 [webkit] › tests/hero-refinement.spec.ts:4:3 › first visible poster before hydration with storage dark (386ms)
+  ✓  32 [chromium] › tests/site.spec.ts:117:1 › validation, error, retry and simulated delivery (4.1s)
+  ✓  39 [chromium] › tests/site.spec.ts:156:1 › local API demo and honeypot (32ms)
+(node:99514) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  38 [webkit] › tests/hero-refinement.spec.ts:4:3 › first visible poster before hydration with storage blocked (392ms)
+(node:99516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  41 [webkit] › tests/hero-refinement.spec.ts:65:1 › reversals retain playheads, preserve geometry and release effects (2.5s)
+  ✓  43 [webkit] › tests/hero-refinement.spec.ts:114:1 › offscreen theme switch preserves Work position (433ms)
+  ✓  40 [webkit] › tests/hero.spec.ts:3:1 › poster mounts once and survives interrupted swaps, resize and history (3.5s)
+  ✓  44 [webkit] › tests/hero-refinement.spec.ts:134:1 › a stalled bundle releases the opening pose and never rewinds the poster (1.7s)
+  ✓  42 [webkit] › tests/site.spec.ts:22:1 › accessibility and route integrity (4.7s)
+  ✓  45 [webkit] › tests/hero.spec.ts:67:1 › poster controls stay exposed across artboards (2.5s)
+  ✓  48 [webkit] › tests/hero.spec.ts:112:1 › the static dark poster and destination links work without scripts (340ms)
+  ✓  46 [webkit] › tests/theme.spec.ts:3:1 › theme follows navigation and reloads, even on mobile (2.1s)
+  ✓  47 [webkit] › tests/site.spec.ts:52:1 › menu, history and work (2.0s)
+  ✓  51 [webkit] › tests/site.spec.ts:93:1 › gallery, project navigation and copy (599ms)
+  ✓  49 [webkit] › tests/hero.spec.ts:128:1 › a newer header action supersedes an exit while the artwork is still moving (1.3s)
+  ✓  50 [webkit] › tests/theme.spec.ts:23:1 › light theme accessibility and reflow (2.1s)
+  ✓  52 [webkit] › tests/site.spec.ts:117:1 › validation, error, retry and simulated delivery (2.1s)
+  ✓  54 [webkit] › tests/site.spec.ts:156:1 › local API demo and honeypot (46ms)
+  ✓  53 [webkit] › tests/theme.spec.ts:42:1 › portrait and signature swap smoothly and respect reduced motion (2.7s)
+
+  54 passed (37.5s)

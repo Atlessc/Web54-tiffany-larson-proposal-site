@@ -1,0 +1,29 @@
+
+> web54-tiffany-larson-proposal@0.1.0 test:a11y
+> playwright test -g accessibility
+
+[WebServer] (node:96149) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 3 workers
+
+(node:96150) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:96152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:96151) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › tests/theme.spec.ts:23:1 › light theme accessibility and reflow (991ms)
+(node:96170) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [firefox] › tests/theme.spec.ts:23:1 › light theme accessibility and reflow (2.9s)
+(node:96192) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [firefox] › tests/site.spec.ts:22:1 › accessibility and route integrity (6.5s)
+(node:96219) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [webkit] › tests/site.spec.ts:22:1 › accessibility and route integrity (4.4s)
+  ✓  6 [webkit] › tests/theme.spec.ts:23:1 › light theme accessibility and reflow (2.1s)
+  ✓  3 [chromium] › tests/site.spec.ts:22:1 › accessibility and route integrity (11.3s)
+
+  6 passed (12.1s)
