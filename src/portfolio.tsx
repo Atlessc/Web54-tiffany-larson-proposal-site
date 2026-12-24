@@ -176,8 +176,9 @@ export function Work() {
                 });
               }}
               onFocus={() => select(j)}
-              onMouseEnter={() => {
-                if (!grid) select(j);
+              // A restored page can move a different row under a stationary mouse.
+              onMouseMove={() => {
+                if (!grid && i !== j) select(j);
               }}
             >
               <Print index={j} />

@@ -28,7 +28,7 @@ export const projects = [
     "Stepping Stones Learning Center is a pre-school and daycare located in Marlboro, New Jersey. They wanted to do a visual refresh of the brand, while keeping it colorful to still match their interiors.",
     "See the colorful identity refresh for Stepping Stones Learning Center in Marlboro, New Jersey, from playful symbols to the complete palette.",
     "#ffae54",
-    "Tree symbol, primary lockup, color palette and alternate icons",
+    "Footprint symbol, primary lockup, color palette and alternate icons",
   ],
   [
     "logos",

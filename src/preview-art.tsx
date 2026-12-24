@@ -32,6 +32,9 @@ export function PreviewArt({ index }: { index: number }) {
       frame.dataset.status = "ready";
       layer.style.clipPath = "none";
       animation?.cancel();
+      // A subsequent work-settle must not finish this canceled animation
+      // again and re-announce readiness during a theme wipe.
+      animation = undefined;
       lastReady.current = index;
       commit(index);
     }

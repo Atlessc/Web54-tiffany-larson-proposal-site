@@ -82,11 +82,45 @@ function present(host: HTMLElement, theme: Theme, x: number, y: number) {
   delete html.dataset.intent;
   html.style.cssText = `display:block;position:absolute;left:${-x}px;top:${-y}px;width:${root.clientWidth}px`;
   const body = document.body.cloneNode(false) as HTMLElement;
+  const pending: Promise<void>[] = [];
+  // Stay within the prepared portion of a long gallery. A scroll past
+  // this range hands off to the live page before unloaded art enters.
+  let minY = -Infinity,
+    maxY = Infinity;
   // Copy only the layout's content and footer wrappers, excluding runtime
   // siblings. Native cloning carries input values without React listeners.
   for (const selector of ["#main", "body > div > footer"]) {
     const source = document.querySelector(selector)!.parentElement!;
     const copy = source.cloneNode(true) as HTMLElement;
+    // cloneNode copies responsive markup, not the selected image or its
+    // decoded pixels. Pin the actual resource before connecting the host.
+    const images = copy.querySelectorAll("img");
+    source.querySelectorAll("img").forEach((live, i) => {
+      const image = images[i];
+      const rect = live.getBoundingClientRect();
+      if (!rect.width || !rect.height || live.closest("dialog,.transfer"))
+        return;
+      const selected = live.currentSrc;
+      const visible = rect.bottom > 0 && rect.top < innerHeight;
+      if (
+        !visible &&
+        (!selected ||
+          !live.naturalWidth ||
+          rect.top > 2 * innerHeight ||
+          rect.bottom < -innerHeight)
+      ) {
+        if (rect.bottom <= 0) minY = Math.max(minY, y + rect.bottom);
+        else maxY = Math.min(maxY, y + rect.top - innerHeight);
+        return;
+      }
+      if (selected && live.naturalWidth) {
+        image.src = selected;
+        image.removeAttribute("srcset");
+        image.removeAttribute("sizes");
+      }
+      image.loading = "eager";
+      pending.push(image.decode());
+    });
     copy
       .querySelectorAll(
         "script,style,link,iframe,object,embed,dialog,.transfer,[autofocus]",
@@ -105,6 +139,7 @@ function present(host: HTMLElement, theme: Theme, x: number, y: number) {
     if (el instanceof HTMLSelectElement)
       el.selectedIndex = (fields[i] as HTMLSelectElement).selectedIndex;
   });
+  return { html, minY, maxY, ready: Promise.all(pending) };
 }
 
 export function startWipe(theme: Theme, sync: () => void, release: () => void) {
@@ -114,12 +149,12 @@ export function startWipe(theme: Theme, sync: () => void, release: () => void) {
   host.inert = true;
   host.setAttribute("aria-hidden", "true");
   host.style.cssText =
-    "position:fixed;inset:0;overflow:clip;contain:strict;pointer-events:none;z-index:2147483647";
+    "position:fixed;inset:0;overflow:hidden;overflow-anchor:none;contain:strict;pointer-events:none;z-index:2147483647";
   const events = new AbortController();
   const signal = events.signal;
   const x = scrollX,
     y = scrollY;
-  let animation: Animation;
+  let animation: Animation | undefined;
   function finish() {
     if (signal.aborted) return;
     events.abort();
@@ -131,7 +166,8 @@ export function startWipe(theme: Theme, sync: () => void, release: () => void) {
     sync();
   }
   try {
-    present(host, theme, x, y);
+    host.style.visibility = "hidden";
+    const layer = present(host, theme, x, y);
     // Preview decoding remains owned by the live application. Retire the
     // captured layout if its displayed artwork changes during the wipe.
     const preview = document.querySelector(".previewFrame");
@@ -145,14 +181,27 @@ export function startWipe(theme: Theme, sync: () => void, release: () => void) {
       });
     }
     root.dataset.intent = theme;
-    animation = host.animate(edgeFrames(theme === "light"), {
-      id: "hero-wipe",
-      duration: 900,
-      easing: "cubic-bezier(.37,.04,.63,.96)",
-      fill: "both",
+    // Keep the live page uncovered until the incoming artwork can paint.
+    // A failed or stalled decode commits the requested theme on the live DOM.
+    const deadline = window.setTimeout(finish, 300);
+    signal.addEventListener("abort", () => clearTimeout(deadline), {
+      once: true,
     });
-    for (const name of ["finish", "cancel"])
-      animation.addEventListener(name, finish, { signal });
+    layer.ready
+      .then(() => {
+        if (signal.aborted) return;
+        clearTimeout(deadline);
+        animation = host.animate(edgeFrames(theme === "light"), {
+          id: "hero-wipe",
+          duration: 900,
+          easing: "cubic-bezier(.37,.04,.63,.96)",
+          fill: "both",
+        });
+        host.style.visibility = "visible";
+        for (const name of ["finish", "cancel"])
+          animation.addEventListener(name, finish, { signal });
+      })
+      .catch(finish);
     for (const name of ["resize", "orientationchange", "pagehide", "popstate"])
       window.addEventListener(name, finish, { signal });
     for (const name of ["resize", "scroll"])
@@ -160,9 +209,17 @@ export function startWipe(theme: Theme, sync: () => void, release: () => void) {
     window.addEventListener(
       "scroll",
       () => {
-        if (x !== scrollX || y !== scrollY) finish();
+        if (scrollX !== x || scrollY < layer.minY || scrollY > layer.maxY)
+          return finish();
+        // WebKit can reset an initial scrollTop when the clipped host
+        // first paints. Keep the original document origin until the
+        // first actual scroll, then mirror only the native offset.
+        if (!animation) return finish();
+        layer.html.style.top = "0px";
+        host.scrollTop = scrollY;
+        if (Math.abs(host.scrollTop - scrollY) > 1) finish();
       },
-      { signal },
+      { signal, passive: true },
     );
     document.addEventListener("visibilitychange", finish, { signal });
     matchMedia("(prefers-reduced-motion: reduce)").addEventListener(
@@ -192,7 +249,7 @@ export function startWipe(theme: Theme, sync: () => void, release: () => void) {
     finish,
     reverse(next: Theme) {
       root.dataset.intent = next;
-      if (animation.playState === "finished") return finish();
+      if (!animation || animation.playState === "finished") return finish();
       animation.updatePlaybackRate(next === theme ? 1 : -1);
     },
   };

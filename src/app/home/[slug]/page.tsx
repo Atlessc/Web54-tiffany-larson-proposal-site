@@ -1,12 +1,14 @@
-import { Banner } from "@/arrival";
+import { Lettering } from "@/project-letters";
+import { ProjectLink, Entrance } from "@/arrival";
 import { projects } from "@/content";
 import { notFound } from "next/navigation";
-import Link from "next/link";
-import Image from "next/image";
 import { Schema, meta, viewportFor } from "@/seo";
-import { Mark, Arrow, NumberMark } from "@/brand";
-import { Gallery, Share } from "@/gallery";
+import { Mark, Arrow } from "@/brand";
+import { Gallery, Notes } from "@/gallery";
+import { Meximodo, Smile, Spark, Spiral, Swoop } from "@/project-art";
 import assets from "../../../../assets/manifest.json";
+import "./project.css";
+
 type Props = { params: Promise<{ slug: string }> };
 export const generateStaticParams = () =>
   projects.map(({ slug }) => ({ slug }));
@@ -18,11 +20,72 @@ export async function generateMetadata(props: Props) {
   return meta((await find(props)).slug);
 }
 export const viewport = viewportFor("project");
+
+const mexCaptions = [
+  "Identity",
+  "Business cards",
+  "Apparel",
+  "Tequila bar tee",
+  "Cocktail menu",
+  "Restaurant menus",
+  "Postcards",
+  "Stickers",
+  "Wax paper",
+  "Takeaway bag",
+  "Social posts",
+  "Stories",
+  "Magazine spread",
+];
+const direction = {
+  meximodo: {
+    pins: [12, 1, 9],
+    initial: 2,
+    title: "The brief",
+    intro:
+      "A visual identity for a Mexican restaurant and tequila bar in Metuchen, NJ.",
+  },
+  stonecrop: {
+    pins: [1, 3, 2],
+    initial: 0,
+    title: "In bloom",
+    intro:
+      "A botanical identity for a friend’s counseling center in Concord, New Hampshire.",
+  },
+  "stepping-stones": {
+    pins: [0, 0, 0],
+    initial: 0,
+    title: "The refresh",
+    intro:
+      "A colorful identity refresh for a preschool and daycare in Marlboro, New Jersey.",
+  },
+  logos: {
+    pins: [0, 1, 2],
+    initial: 3,
+    title: "On rotation",
+    intro:
+      "Cover art for three podcasts, alongside a few favorite logos I’ve designed for friends.",
+  },
+  "personal-projects": {
+    pins: [0, 2, 6],
+    initial: 1,
+    title: "From the studio",
+    intro:
+      "Fan merch, illustrated patterns and a little Formula 1, from my own projects and freelance work.",
+  },
+  blaseball: {
+    pins: [0, 1, 3],
+    initial: 2,
+    title: "The roster",
+    intro:
+      "Six team identities I reimagined for the fictional leagues and very real fans of Blaseball.",
+  },
+};
 export default async function Page(props: Props) {
   const p = await find(props),
     i = projects.indexOf(p),
-    prev = projects[(i + 5) % 6],
-    next = projects[(i + 1) % 6];
+    prev = projects.at(i - 1)!,
+    next = projects[(i + 1) % projects.length],
+    design = direction[p.slug as keyof typeof direction];
   const images = assets
     .filter((a) => a.project === p.slug && a.usage === "gallery")
     .sort((a, b) => a.path.localeCompare(b.path))
@@ -31,64 +94,67 @@ export default async function Page(props: Props) {
       width,
       height,
       alt: p.name + " — " + p.labels[j],
-      caption: p.labels[j],
+      caption: i === 0 ? mexCaptions[j] : p.labels[j],
     }));
-  const lead = i === 0 ? images[1] : null;
   return (
-    <article
-      className={"case " + p.slug}
-      style={{ "--client": p.color } as React.CSSProperties}
-    >
+    <article className={"folio " + p.slug} key={p.slug}>
       <Schema slug={p.slug} />
+      <Entrance index={i} />
       <div className="projectHead">
-        <Link href="/#work">
-          <Arrow back /> All work
-        </Link>
-        <h1>
-          <NumberMark value={p.number} />
-          {p.name}
-        </h1>
-        <section>
-          {p.category} {p.year && " / " + p.year}
-          <Share project={p} />
-        </section>
+        <ProjectLink href="/#work" back>
+          <Arrow back />
+          All work
+        </ProjectLink>
       </div>
-      <Banner>
-        <Image
-          src={lead?.path || p.cover}
-          alt={lead?.alt || p.name + " cover"}
-          fill
-          preload
-          sizes="100vw"
-        />
-      </Banner>
-      <section className="paper">
-        <div className="intro">
-          <h2>
-            {
-              [
-                "The identity",
-                "In bloom",
-                "The refresh",
-                "On rotation",
-                "From the studio",
-                "The roster",
-              ][i]
-            }
-            <Mark id="swash" />
-          </h2>
-          <p>{p.story}</p>
-        </div>
-        <Gallery images={images} />
-      </section>
-      <nav className="adjacent">
-        <Link href={prev.path}>
-          <Arrow back /> {prev.name}
-        </Link>
-        <Link href={next.path}>
-          <Mark id="up" label="Next up" />
-          {next.name} <Arrow />
-        </Link>
+      <Gallery
+        key={p.slug}
+        images={images}
+        name={p.name}
+        pins={design.pins}
+        initial={design.initial}
+        overview={images.length === 1 ? p.cover : undefined}
+        board={
+          <>
+            <Spiral slug={p.slug} />
+            <h1>
+              <span className="sr-only">{p.name}</span>
+              {i === 0 ? <Meximodo /> : <Lettering slug={p.slug} />}
+              <Swoop />
+            </h1>
+            <Spark />
+            <div className="folio-number">
+              <Mark id={"index-" + p.number} />
+            </div>
+            <div className="folio-tag">
+              {i === 0 ? "Brand identity" : p.category}
+              {p.year && <> &nbsp;/&nbsp; {p.year}</>}
+            </div>
+            <Smile />
+          </>
+        }
+        brief={
+          <div className="folio-brief">
+            <h2>
+              {design.title}
+              <Swoop />
+            </h2>
+            <p>{design.intro}</p>
+          </div>
+        }
+      />
+      <Notes project={p} />
+      <nav className="adjacent" aria-label="Other projects">
+        <ProjectLink href={prev.path} back>
+          <Arrow back />
+          Previous<span> · {prev.name}</span>
+        </ProjectLink>
+        <ProjectLink href={next.path}>
+          <span className="sr-only">Next project </span>
+          <Mark id={"index-" + next.number} />
+          {next.name}
+          <Arrow />
+          <Spark />
+        </ProjectLink>
       </nav>
     </article>
   );

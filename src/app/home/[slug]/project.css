@@ -1,0 +1,1078 @@
+/* The design is measured in hundredths of a 1340px artboard. */
+body:has(.folio) {
+  --bg: #160d1e;
+  --fg: #fff3dd;
+  --accent: #d2ff2e;
+  --paint: #d58df1;
+  --pad: max(4.4%, (100% - 1641.6px)/2);
+  background-color: var(--bg);
+  color: var(--fg);
+}
+html[data-theme="light"] body:has(.folio) {
+  --bg: #fff4df;
+  --fg: #180e20;
+  --accent: var(--fg);
+  --paint: #c1f513;
+}
+body:has(.folio) > div:has(> #main) {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 30% 36%, #bc8a6415, transparent 55%);
+}
+body:has(.folio) > div:has(> #main):before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url(/images/brand/fiber.svg);
+  opacity: 0.32;
+  z-index: -1;
+}
+body:has(.folio) #top {
+  height: min(9vw, 162px);
+  padding: 0;
+  border-color: currentColor;
+  gap: 2.8vw;
+  font-size: clamp(18px, 2.15vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+body:has(.folio) #top .mini {
+  width: clamp(60px, 8.7vw, 157px);
+}
+body:has(.folio) #top nav {
+  gap: min(3.25vw, 58px);
+}
+body:has(.folio) #top nav .social {
+  display: none;
+}
+body:has(.folio) #top nav a:first-child .swash {
+  clip-path: none;
+  color: var(--paint);
+  bottom: 0;
+}
+body:has(.folio) #top .themeButton svg {
+  width: clamp(24px, 3vw, 44px);
+  height: auto;
+}
+body:has(.folio) #top .day {
+  color: #ffcc24;
+}
+.folio {
+  container-type: inline-size;
+  max-width: 1800px;
+  margin: auto;
+  overflow: clip;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+.folio > *:not(dialog) {
+  margin-inline: 4.4cqw;
+}
+.folio .next,
+.adjacent .mark {
+  color: var(--accent);
+}
+.projectHead {
+  display: flex;
+  align-items: center;
+  height: max(5.8cqw, 44px);
+  font-size: max(15px, 1.92cqw);
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.projectHead a {
+  pointer-events: auto;
+  gap: 0.9cqw;
+}
+.projectHead .mark {
+  width: max(21px, 3.2cqw);
+}
+.pinwall {
+  height: 85.6cqw;
+  position: relative;
+  isolation: isolate;
+}
+.pinwall h1 {
+  position: absolute;
+  width: 69.7cqw;
+  top: -0.7cqw;
+  left: 1.3cqw;
+  transform: rotate(-5deg);
+  color: var(--accent);
+  font-size: 7cqw;
+}
+.folio-word {
+  width: 100%;
+  overflow: visible;
+}
+.folio-swoop,
+.folio-spiral {
+  position: absolute;
+  pointer-events: none;
+  color: var(--paint);
+  z-index: -1;
+}
+.folio-swoop {
+  width: 93%;
+  left: 7%;
+  top: 70%;
+}
+.folio-spiral {
+  overflow: visible;
+  width: 101cqw;
+  top: -1.2cqw;
+  left: -4.9cqw;
+}
+.folio-star {
+  color: #ca8adf;
+  width: 5.7cqw;
+  flex: none;
+}
+.pinwall .folio-star {
+  position: absolute;
+  top: 4.5cqw;
+  left: 66cqw;
+  width: 6.1cqw;
+}
+.folio-number {
+  position: absolute;
+  right: 2.6cqw;
+  top: 1.1cqw;
+  transform: rotate(-9deg);
+  color: #140a1f;
+  filter: drop-shadow(0.9cqw 1cqw #c989e8);
+  line-height: 0;
+}
+.folio-number .mark {
+  width: 14cqw;
+}
+.folio-number svg {
+  stroke: white;
+  stroke-width: 7;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+.folio-tag {
+  position: absolute;
+  top: 15.2cqw;
+  left: 23.3cqw;
+  transform: rotate(-4deg);
+  color: #160d20;
+  font-size: 2.55cqw;
+  filter: drop-shadow(0.22cqw 0.42cqw 0.4cqw #150e223a);
+  padding: 0.8cqw 2.8cqw 1cqw;
+  z-index: 3;
+}
+.folio-tag:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(15deg, #fff2d9, #fff9ec);
+  clip-path: polygon(
+    0 1%,
+    30% 3%,
+    66% 0,
+    90% 2%,
+    100% 0,
+    99% 15%,
+    100% 26%,
+    99.45% 45%,
+    100% 65%,
+    99% 85%,
+    100% 100%,
+    97% 98%,
+    86% 100%,
+    62% 98%,
+    37% 100%,
+    21% 97%,
+    9% 100%,
+    1% 97%,
+    0 84%,
+    1% 55%,
+    0 30%,
+    1% 18%
+  );
+}
+.pinned {
+  position: absolute;
+  transform: rotate(var(--angle));
+  filter: drop-shadow(0.4cqw 0.86cqw 0.9cqw #1a0b2144);
+  transition:
+    transform 0.36s var(--ease),
+    filter 0.33s,
+    z-index 0s 0.36s;
+  z-index: 1;
+}
+.piece {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: relative;
+  background: #fff7ed;
+  clip-path: polygon(
+    0 0,
+    17% 0.55%,
+    23% 0.15%,
+    74% 0.29%,
+    83% 0.15%,
+    99% 0,
+    100% 17%,
+    99.55% 56%,
+    99.9% 88%,
+    99.2% 100%,
+    82% 99.4%,
+    58% 100%,
+    14% 99.5%,
+    0 100%,
+    0.4% 30%
+  );
+  transition: scale 0.15s;
+}
+.piece img {
+  object-fit: cover;
+}
+.pinned:after {
+  content: "";
+  position: absolute;
+  width: 14.5cqw;
+  height: 4.25cqw;
+  top: -0.45cqw;
+  left: -2.4cqw;
+  transform: rotate(-22deg);
+  background:
+    linear-gradient(1deg, #bd77e9a8, #ddb3ffdb), url(/images/brand/fiber.svg);
+  opacity: 0.86;
+  clip-path: polygon(
+    0 0,
+    99% 0,
+    98% 14%,
+    100% 27%,
+    99% 66%,
+    100% 98%,
+    0 100%,
+    2% 79%,
+    0 49%,
+    2% 40%
+  );
+  pointer-events: none;
+}
+.pin-0 {
+  --angle: -4.7deg;
+  width: 60.7cqw;
+  height: 45.2cqw;
+  left: 1cqw;
+  top: 29.7cqw;
+}
+.pin-1 {
+  --angle: -6.2deg;
+  width: 38cqw;
+  height: 29.4cqw;
+  right: 1cqw;
+  top: 23.3cqw;
+  filter: drop-shadow(0.3cqw 0.7cqw 0.9cqw #16082145);
+}
+.pin-1:after {
+  left: 48%;
+  top: -1.8cqw;
+  background:
+    linear-gradient(2deg, #ffe774d9, #ffff89cc), url(/images/brand/fiber.svg);
+  transform: rotate(-3deg);
+}
+.pin-2 {
+  --angle: 6deg;
+  width: 32.6cqw;
+  height: 33.7cqw;
+  right: 3.4cqw;
+  top: 49.3cqw;
+}
+.meximodo .pin-2 img {
+  object-position: center 63%;
+}
+.pin-2:after {
+  left: auto;
+  right: -2.6cqw;
+  transform: rotate(19deg);
+  width: 13cqw;
+}
+.folio-smile {
+  width: 10.8cqw;
+  position: absolute;
+  bottom: 2.8cqw;
+  right: 0;
+  transform: rotate(10deg);
+  pointer-events: none;
+  filter: drop-shadow(0.26cqw 0.42cqw 0.36cqw #0d061d70);
+  z-index: 4;
+  transition: rotate 0.3s;
+}
+.pinned:has(:focus-visible) {
+  outline: 4px solid var(--focus);
+  outline-offset: 5px;
+  z-index: 5;
+  transform: translateY(-1cqw) rotate(calc(var(--angle) * 0.65));
+}
+@media (hover: hover) and (pointer: fine) {
+  .pinned:hover {
+    transform: translateY(-1.3cqw) rotate(calc(var(--angle) * 0.54))
+      scale(1.025);
+    z-index: 5;
+    filter: drop-shadow(0.6cqw 1.35cqw 1.2cqw #13091b55);
+    transition-delay: 0s;
+  }
+  .pinwall:has(.pin-2:hover) .folio-smile {
+    rotate: -13deg;
+  }
+}
+.piece:active {
+  scale: 0.985;
+}
+.folio-brief {
+  margin-top: 2.2cqw;
+  border-top: 1px solid;
+  padding: 3.5cqw 0;
+  display: grid;
+  grid-template-columns: 36% 64%;
+  align-items: center;
+  line-height: 1.1;
+}
+.folio-brief h2 {
+  font:
+    bold italic 7.35cqw/0.98 "Times New Roman",
+    Times,
+    serif;
+  letter-spacing: -0.072em;
+  position: relative;
+  isolation: isolate;
+}
+.folio-brief .folio-swoop {
+  width: 78%;
+  top: 76%;
+  left: 4%;
+}
+.folio-brief p {
+  border-left: 1.5px solid;
+  padding: 0.8cqw 0 0.8cqw 4.3cqw;
+  font-size: 2.83cqw;
+  letter-spacing: -0.054em;
+  text-wrap: balance;
+}
+.art-feature {
+  position: relative;
+  height: 52cqw;
+  background: color-mix(in srgb, var(--fg) 7%, var(--bg));
+  overflow: hidden;
+}
+.art-stack,
+.art-stack img,
+.art-expand {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.art-stack img {
+  object-fit: contain;
+  user-select: none;
+}
+.art-stack .incoming {
+  opacity: 0;
+}
+.meximodo .art-feature [data-image="2"] {
+  object-fit: cover;
+  object-position: 50% 47%;
+}
+.art-expand {
+  cursor: zoom-in;
+  touch-action: pan-y pinch-zoom;
+}
+.art-expand:focus-visible {
+  outline-offset: -5px;
+}
+.art-expand .mark {
+  position: absolute;
+  right: 2.4cqw;
+  bottom: 2.4cqw;
+  width: max(44px, 7cqw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: #fff4dc;
+  border-radius: 50%;
+  color: #140b1a;
+  transition: transform 0.3s;
+}
+.art-expand svg {
+  width: 43%;
+}
+.art-expand:hover .mark {
+  transform: scale(1.11) rotate(-7deg);
+}
+.art-controls {
+  display: flex;
+  align-items: center;
+  gap: 2.7cqw;
+  min-height: 8.5cqw;
+  font-size: 3cqw;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+.art-controls > span {
+  margin-right: auto;
+}
+.art-controls > span > span {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2.7cqw;
+  align-items: center;
+  white-space: nowrap;
+}
+.art-controls b {
+  white-space: normal;
+  font-weight: inherit;
+}
+.art-controls button {
+  min-width: 44px;
+  justify-content: center;
+  transition: transform 0.22s;
+}
+.art-controls button:hover {
+  transform: scale(1.1);
+}
+.art-controls .mark {
+  width: 5.7cqw;
+}
+.filmstrip {
+  display: flex;
+  gap: 1.65cqw;
+  padding: 2.55cqw 0;
+  border-block: 1px solid;
+}
+.filmstrip button {
+  flex: 1;
+  min-width: 0;
+  height: 14cqw;
+  position: relative;
+}
+.filmstrip img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.filmstrip svg {
+  position: absolute;
+  inset: -11% -3%;
+  height: 122%;
+  width: 106%;
+  color: #cdff29;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px #1d102755);
+}
+.filmstrip [aria-pressed="true"] {
+  z-index: 1;
+}
+.folio-notes {
+  position: relative;
+  border-bottom: 1px solid;
+}
+.folio-notes h2 button {
+  width: 100%;
+  font-size: max(16px, 2.5cqw);
+  min-height: max(50px, 7.3cqw);
+  justify-content: space-between;
+}
+.folio-notes h2 svg {
+  color: var(--accent);
+  width: max(18px, 2.6cqw);
+}
+.folio-notes h2 path + path {
+  transition: transform 0.22s;
+  transform-origin: center;
+}
+.folio-notes [aria-expanded="true"] path + path {
+  transform: rotate(90deg);
+}
+#story {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.36s var(--ease);
+}
+#story[aria-hidden="false"] {
+  grid-template-rows: 1fr;
+}
+#story > div {
+  overflow: hidden;
+}
+#story p {
+  max-width: 70ch;
+  font-size: max(18px, 2.2cqw);
+  line-height: 1.45;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+#story small {
+  display: block;
+  margin: 1em 0 2.5em;
+  font-size: max(14px, 1.4cqw);
+}
+.folio-notes > div:last-child {
+  position: absolute;
+  top: max(25px, 3.65cqw);
+  right: max(35px, 6cqw);
+  transform: translateY(-50%);
+  font-size: clamp(13px, 1.36cqw, 24px);
+  letter-spacing: -0.035em;
+}
+.folio-notes [role="status"]:not(:empty) {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: var(--fg);
+  color: var(--bg);
+  padding: 0.48em;
+  width: max-content;
+  max-width: 60vw;
+  z-index: 3;
+}
+.adjacent {
+  position: relative;
+  letter-spacing: -0.045em;
+}
+.adjacent a:last-child {
+  display: flex;
+  min-height: 11cqw;
+  font-size: 3.65cqw;
+  gap: 2cqw;
+  line-height: 1.08;
+}
+.adjacent a:first-child {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-size: max(14px, 1.25cqw);
+  letter-spacing: -0.025em;
+  z-index: 1;
+}
+.adjacent a:last-child .mark {
+  width: 6cqw;
+  transition: transform 0.28s;
+}
+.adjacent a:hover .next {
+  transform: translateX(11%);
+}
+.adjacent a:last-child:hover .mark:nth-child(2) {
+  transform: rotate(-6deg);
+}
+.adjacent .folio-star {
+  margin-left: auto;
+}
+.pin-photo {
+  position: absolute;
+  inset: 0.67cqw;
+  overflow: hidden;
+}
+/* Dialog remains the sole scroll owner while its top layer is active. */
+
+.lightbox {
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  padding: max(1.4dvh, env(safe-area-inset-top)) 4vw
+    max(2dvh, env(safe-area-inset-bottom));
+  margin: 0;
+  border: 0;
+  letter-spacing: -0.04em;
+}
+.lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lightbox::backdrop {
+  background: transparent;
+}
+.viewer-head,
+.board-zoom {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  font-size: clamp(17px, 1.7vw, 27px);
+  gap: 1em;
+}
+.viewer-head strong {
+  margin-left: auto;
+  text-align: right;
+}
+.viewer-head button {
+  font-size: 0.86em;
+  flex: none;
+  justify-content: center;
+  min-width: 44px;
+}
+.viewer-head .next {
+  width: 33px;
+}
+.art-focus {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  position: relative;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.art-focus .art-stack {
+  display: grid;
+  place-items: center;
+  grid-template: 100% / 100%;
+  pointer-events: none;
+}
+.art-focus img {
+  position: static;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  grid-area: 1 / 1;
+  pointer-events: auto;
+}
+.lightbox .art-controls,
+.lightbox .filmstrip {
+  width: min(100%, 790px);
+  flex: none;
+}
+.lightbox .art-controls {
+  min-height: clamp(54px, 8dvh, 90px);
+  font-size: clamp(18px, 2.6dvh, 32px);
+}
+.lightbox .art-controls .mark {
+  width: clamp(32px, 4vw, 58px);
+}
+.lightbox .filmstrip {
+  padding: 1.5dvh 0;
+  border-bottom: none;
+  gap: 1.3vw;
+}
+.lightbox .filmstrip button {
+  height: min(11dvh, 14vw);
+}
+.lightbox .filmstrip svg {
+  inset: -7% 0;
+  width: 100%;
+  height: 114%;
+}
+.art-focus.zoomed {
+  display: block;
+  overflow: auto;
+  touch-action: auto;
+  overscroll-behavior: contain;
+}
+.art-focus.zoomed .art-stack {
+  display: block;
+  position: relative;
+  width: calc(var(--zoom) * 100%);
+  height: auto;
+  margin: auto;
+}
+.art-focus.zoomed img {
+  width: 100%;
+  max-height: none;
+}
+.board-zoom {
+  justify-content: center;
+  gap: 1.6vw;
+}
+.board-zoom button {
+  min-width: 44px;
+  justify-content: center;
+}
+.board-zoom [aria-pressed="true"] {
+  text-decoration: underline;
+  text-decoration-color: var(--paint);
+  text-underline-offset: 4px;
+}
+.art-error {
+  position: absolute;
+  bottom: 8%;
+  left: 5%;
+  padding: 0.5em;
+  background: var(--fg);
+  color: var(--bg);
+  z-index: 5;
+  pointer-events: auto;
+}
+.art-error button {
+  text-decoration: underline;
+}
+@media (max-width: 700px) {
+  body:has(.folio) #top {
+    min-height: max(60px, 16vw);
+    gap: 1vw;
+  }
+  body:has(.folio) #top .mini {
+    width: max(54px, 15vw);
+  }
+  .projectHead {
+    font-size: max(13px, 3.2cqw);
+    height: max(44px, 10cqw);
+  }
+  .folio-tag {
+    font-size: max(11px, 3.1cqw);
+    top: 15.7cqw;
+    left: 18cqw;
+  }
+  .folio-brief {
+    grid-template-columns: 34% 66%;
+    padding: 4cqw 0;
+  }
+  .folio-brief p {
+    font-size: max(14px, 3.65cqw);
+    padding-left: 3.2cqw;
+  }
+  .folio-brief h2 {
+    font-size: 7cqw;
+  }
+  .art-feature {
+    height: 73cqw;
+  }
+  .art-controls,
+  .lightbox .art-controls {
+    min-height: max(54px, 13cqw);
+    font-size: max(15px, 4.3cqw);
+    gap: 1cqw;
+  }
+  .folio:not(.meximodo) .art-controls b {
+    font-size: min(1em, 4.25cqw);
+  }
+  .art-controls .mark {
+    width: 8cqw;
+  }
+  .folio-notes > div:last-child svg {
+    width: 16px;
+  }
+  .adjacent a:last-child {
+    font-size: 4.9cqw;
+    min-height: 17cqw;
+  }
+  .adjacent a:last-child .mark {
+    width: 8cqw;
+  }
+  .adjacent a:first-child {
+    position: static;
+    display: flex;
+    width: fit-content;
+    margin-left: auto;
+  }
+  .adjacent {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .adjacent a:first-child span:not(.mark) {
+    display: none;
+  }
+  .viewer-head {
+    font-size: 15px;
+    gap: 2vw;
+    line-height: 1.05;
+    padding-block: 4px;
+  }
+  .viewer-head button {
+    font-size: 14px;
+  }
+  .viewer-head .next {
+    width: 22px;
+  }
+  .board-zoom {
+    font-size: 14px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .viewer-head,
+  .lightbox .art-controls,
+  .board-zoom {
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .lightbox .filmstrip {
+    max-width: 410px;
+    padding: 2vh 0;
+  }
+  .lightbox .art-controls {
+    max-width: 410px;
+  }
+}
+/* Individual print compositions */
+.folio:not(.meximodo) .pinwall {
+  height: 92cqw;
+}
+.folio:not(.meximodo) .pinwall h1 {
+  width: 68cqw;
+  transform: rotate(-4deg);
+  top: 0;
+}
+.folio:not(.meximodo) h1 .folio-swoop {
+  top: 84%;
+  width: 82%;
+}
+.folio:not(.meximodo) .folio-tag {
+  left: 9cqw;
+  top: 21.8cqw;
+  font-size: max(11px, 2.1cqw);
+}
+.folio:not(.meximodo) .folio-brief h2 {
+  font-size: 6.2cqw;
+}
+.folio:not(.meximodo) .folio-brief .folio-swoop {
+  width: 69%;
+}
+.folio:not(.meximodo) .folio-spiral {
+  top: 0;
+}
+.stonecrop .pin-0 {
+  width: 52cqw;
+  height: 53cqw;
+  top: 31cqw;
+  left: 3cqw;
+  --angle: -6deg;
+}
+.stonecrop .pin-1 {
+  height: 36cqw;
+  width: 36cqw;
+  right: 1.6cqw;
+  top: 20.4cqw;
+  --angle: 7deg;
+}
+.stonecrop .pin-2 {
+  width: 39cqw;
+  height: 33.7cqw;
+  right: 2.6cqw;
+  top: 54.6cqw;
+  --angle: -4deg;
+}
+.stonecrop .pin-2:after {
+  left: 67%;
+  top: -1.7cqw;
+}
+.stonecrop .folio-smile {
+  left: 0;
+  bottom: 3.2cqw;
+  width: 9cqw;
+}
+.stonecrop .art-feature {
+  height: 43cqw;
+  background: #6d4d67;
+}
+
+.stepping-stones .pin-0 {
+  top: 33cqw;
+  left: 0;
+  width: 54cqw;
+  height: 36cqw;
+  --angle: 4deg;
+}
+.stepping-stones .pin-1 {
+  right: 1cqw;
+  top: 24cqw;
+  width: 33cqw;
+  height: 32cqw;
+  --angle: -9deg;
+}
+.stepping-stones .pin-1 img {
+  height: auto !important;
+  width: 507% !important;
+  max-width: none;
+  left: -375% !important;
+  top: -469% !important;
+}
+.stepping-stones .pin-2 {
+  top: 69cqw;
+  width: 55cqw;
+  height: 17.5cqw;
+  right: 2.5cqw;
+  --angle: -6deg;
+}
+.stepping-stones .pin-2 img {
+  object-position: 50% 36%;
+}
+.stepping-stones .folio-smile {
+  right: auto;
+  left: 8%;
+  bottom: 8%;
+}
+.one-board .art-feature {
+  height: auto;
+  aspect-ratio: 2200/4116;
+  max-width: 1100px;
+  margin: 0 auto 4cqw;
+}
+.one-board {
+  border-bottom: 1px solid;
+}
+.one-board .art-expand .mark {
+  top: 2cqw;
+  box-shadow: 0 4px 12px #140b1b30;
+}
+.logos .pin-0 {
+  width: 52cqw;
+  height: 37cqw;
+  left: 1cqw;
+  top: 35cqw;
+  --angle: -7deg;
+}
+.logos .pin-1 {
+  width: 44cqw;
+  height: 32cqw;
+  right: 1cqw;
+  top: 22cqw;
+  --angle: 5.5deg;
+}
+.logos .pin-2 {
+  width: 46cqw;
+  height: 33cqw;
+  right: 5cqw;
+  top: 54cqw;
+  --angle: -4deg;
+}
+.logos .folio-smile {
+  right: auto;
+  left: 21%;
+  bottom: 12%;
+}
+.logos .art-feature {
+  height: 64cqw;
+}
+.personal-projects .pin-0:after {
+  left: 42%;
+  top: -2cqw;
+  transform: rotate(8deg);
+}
+.personal-projects .pin-0 {
+  width: 43cqw;
+  height: 53.5cqw;
+  top: 32cqw;
+  left: 4cqw;
+  --angle: -4deg;
+  z-index: 2;
+}
+.personal-projects .pin-1 {
+  width: 28cqw;
+  height: 38cqw;
+  right: 13cqw;
+  top: 21cqw;
+  --angle: 12deg;
+}
+.personal-projects .pin-2 {
+  width: 33cqw;
+  height: 37cqw;
+  right: 7cqw;
+  top: 50cqw;
+  --angle: -7deg;
+}
+.personal-projects .folio-smile {
+  bottom: 22%;
+  width: 9cqw;
+  right: 3cqw;
+}
+.personal-projects .art-feature {
+  height: min(83cqw, 1100px);
+}
+.personal-projects .folio-brief h2 {
+  max-width: 24cqw;
+}
+.blaseball .pin-1 {
+  width: 57cqw;
+  height: 33cqw;
+  left: 1cqw;
+  top: 32cqw;
+  --angle: -7deg;
+  z-index: 2;
+}
+.blaseball .pin-0 {
+  width: 37cqw;
+  height: 22cqw;
+  left: auto;
+  right: 0;
+  top: 23cqw;
+  --angle: 5deg;
+}
+.blaseball .pin-2 {
+  width: 50cqw;
+  height: 29cqw;
+  right: 2cqw;
+  top: 54cqw;
+  --angle: 6deg;
+}
+.blaseball .folio-number {
+  transform: rotate(8deg) scale(1.08);
+}
+.blaseball .folio-smile {
+  right: 63%;
+  bottom: 6%;
+}
+.blaseball .piece img {
+  object-fit: contain;
+  background: #180e20;
+}
+@media (max-width: 700px) {
+  .folio:not(.meximodo) .folio-tag {
+    left: 2cqw;
+    top: 22.3cqw;
+  }
+  .folio:not(.meximodo) .art-feature:not(.one-board *) {
+    height: 85cqw;
+  }
+  .stonecrop .art-gallery .art-feature {
+    max-height: 54cqw;
+  }
+  .blaseball .art-gallery .art-feature {
+    max-height: 52cqw;
+  }
+  .personal-projects .art-gallery .art-feature {
+    min-height: 114cqw;
+  }
+  .folio:not(.meximodo) .folio-brief h2 {
+    font-size: 6cqw;
+  }
+  .folio:not(.meximodo) .folio-brief p {
+    line-height: 1.2;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Bridge the first server paint to the entrance. A stalled bundle
+     still reveals the whole composition without JavaScript. */
+  .folio:not([data-arrived]) .pinwall {
+    animation: paper-ready 210ms 70ms ease-out both;
+  }
+  @keyframes paper-ready {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .filmstrip svg path {
+    stroke-dasharray: 1 1;
+    animation: circle-piece 0.39s var(--ease) backwards;
+  }
+  .art-controls > span > span {
+    animation: piece-caption 0.26s var(--ease);
+  }
+  @keyframes circle-piece {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes piece-caption {
+    from {
+      opacity: 0.5;
+      translate: 0 3px;
+    }
+  }
+}

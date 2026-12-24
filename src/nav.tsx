@@ -3,7 +3,7 @@ import { ThemeToggle } from "./theme";
 import { exitHome, cancelExit } from "./hero-swap";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Mark, Signature } from "./brand";
 import { instagram } from "./content";
 import { event, enabled } from "./events";
@@ -28,6 +28,18 @@ export function Nav() {
   const router = useRouter();
   const path = usePathname(),
     dialog = useRef<HTMLDialogElement>(null);
+  // The nav survives route changes. Retire a mobile modal when its
+  // trigger disappears, including rotation and browser history navigation.
+  useEffect(() => {
+    const drawer = dialog.current!;
+    const desktop = matchMedia("(min-width: 701px)");
+    const close = () => drawer.close();
+    desktop.addEventListener("change", close);
+    return () => {
+      desktop.removeEventListener("change", close);
+      close();
+    };
+  }, [path]);
   function items(mobile = false) {
     return links.map(([name, url], i) => (
       <Link
@@ -95,7 +107,7 @@ export function Nav() {
               </span>
             </>
           ) : (
-            <Signature />
+            <Signature eager={path.startsWith("/home/")} />
           )}
         </Link>
         <nav>

@@ -40,7 +40,11 @@ function move(el: Element | null, from?: DOMRect) {
     el,
     [
       { transform: `translate(${x}px,${y}px) scale(${from.width / r.width})` },
-      { transform: "none" },
+      {
+        transform: el.matches(".pinned")
+          ? getComputedStyle(el).transform
+          : "none",
+      },
     ],
     680,
   );
@@ -351,25 +355,25 @@ export function remember(i: number) {
     source: capture(face(document.body, i)),
   };
 }
-export function arrive(banner: HTMLElement) {
+export function arrive(page: HTMLElement, index: number) {
   const item = previous;
-  if (!item) return;
-  handoff(banner, item.source);
-  move(banner, item.from);
-  const heading = banner.parentElement?.querySelector(".projectHead");
-  if (heading)
-    play(
-      heading,
-      [
-        { opacity: 0, transform: "translateY(14px)" },
-        { opacity: 1, transform: "none" },
-      ],
-      350,
-      100,
-    );
+  const shared = page.querySelector<HTMLElement>('[data-cover="true"]');
+  const primary = shared ?? page.querySelector<HTMLElement>(".pin-0")!;
+  const same = item && item.i === index && !item.back;
+  if (same) {
+    if (shared) move(primary, item.from);
+    else
+      play(
+        primary,
+        [{ clipPath: "inset(0 98% 0 0)" }, { clipPath: "inset(0)" }],
+        480,
+      );
+  }
   return () => {
-    item.back = banner.getBoundingClientRect();
-    item.source = capture(banner);
+    if (item && !item.back) {
+      item.back = primary.getBoundingClientRect();
+      if (!shared) item.source = undefined;
+    }
   };
 }
 export function restore(root: HTMLElement, select: (i: number) => void) {
@@ -382,8 +386,10 @@ export function restore(root: HTMLElement, select: (i: number) => void) {
     window.scrollTo({ top: item.y, behavior: "instant" });
     root.querySelectorAll("a")[item.i]?.focus({ preventScroll: true });
     const destination = face(root, item.i);
-    handoff(destination, item.source);
-    move(destination, item.back);
+    if (item.source) {
+      handoff(destination, item.source);
+      move(destination, item.back);
+    } else reveal(destination, 0, 315);
   });
   return true;
 }

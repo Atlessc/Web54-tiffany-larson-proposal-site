@@ -28,8 +28,7 @@ body {
   justify-content: space-between;
 }
 html[data-theme="light"] body,
-.drawer,
-.paper {
+.drawer {
   --bg: var(--color-ivory);
   --fg: var(--color-ink);
   --focus: #6a226b;
@@ -93,8 +92,7 @@ a {
   transform: translate(12%, -12%);
 }
 header,
-footer,
-.adjacent {
+footer {
   margin: 0 var(--pad);
   display: flex;
   align-items: center;
@@ -163,17 +161,13 @@ footer {
 body:has(.contactPage) .invite {
   display: none;
 }
-.legend,
-.projectHead section,
-.piece small,
-.lightbox nav {
+.legend {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 .toggle,
-.drawer button,
-.lightbox button {
+.drawer button {
   width: 44px;
   justify-content: center;
 }
@@ -354,148 +348,8 @@ label small,
 .missing a {
   text-decoration: underline;
 }
-.projectHead,
-.paper,
 .missing {
   padding: 3vw var(--pad);
-}
-.projectHead h1 {
-  display: flex;
-  align-items: center;
-  gap: 0.22em;
-  font-size: clamp(42px, 7vw, 160px);
-  letter-spacing: -0.07em;
-  line-height: 0.98;
-  font-weight: 700;
-  margin: 0.22em 0;
-}
-.projectHead .mark,
-.adjacent .mark,
-.missing h1 {
-  color: var(--accent);
-}
-.projectHead section {
-  gap: 1em;
-}
-.projectHead [role="status"] {
-  display: block;
-  max-width: 40vw;
-}
-.banner {
-  position: relative;
-  height: 47vw;
-  background: #100917;
-}
-.banner img {
-  object-fit: contain;
-}
-.meximodo .banner img {
-  object-fit: cover;
-}
-.paper {
-  background: var(--bg);
-  color: var(--fg);
-  padding-block: 5vw;
-}
-.intro {
-  display: grid;
-  grid-template-columns: 35% 1fr;
-  gap: 5%;
-  margin-bottom: 5vw;
-}
-.intro h2 {
-  font-size: 4.6vw;
-  line-height: 1;
-  font-weight: 700;
-  letter-spacing: -0.06em;
-}
-.intro .swash {
-  display: block;
-  width: 75%;
-  color: var(--client);
-}
-.intro p {
-  font-size: clamp(21px, 2.2vw, 50px);
-  line-height: 1.17;
-  letter-spacing: -0.04em;
-}
-.pieces {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 3vw;
-  align-items: center;
-}
-.piece {
-  display: block;
-  width: 100%;
-  text-align: left;
-  transition: transform 0.32s;
-}
-.piece img {
-  width: 100%;
-}
-.piece small {
-  padding: 0.7em 0;
-}
-.meximodo .piece:is(:nth-child(1), :nth-child(6), :last-child),
-.stonecrop .piece:is(:first-child, :last-child) {
-  grid-column: 1/-1;
-}
-.stonecrop .paper {
-  background: #efe6ed;
-  padding-inline: 9vw;
-}
-.stonecrop .pieces {
-  gap: 6vw;
-}
-.stepping-stones .pieces {
-  display: block;
-  max-width: 900px;
-  margin: auto;
-}
-.logos .paper {
-  background: #ffddd0;
-}
-.logos .piece {
-  border-bottom: 2px solid;
-}
-.personal-projects .pieces,
-.blaseball .pieces {
-  grid-template-columns: repeat(3, 1fr);
-}
-.personal-projects .piece {
-  rotate: -3deg;
-  padding: 1vw;
-  background: white;
-  box-shadow: 0 5px 20px #3212;
-}
-.personal-projects .piece:nth-child(even) {
-  rotate: 4deg;
-  translate: 0 2vw;
-}
-.blaseball .paper {
-  background: #171221;
-  color: #fff5df;
-  --focus: #baff42;
-}
-.blaseball .piece {
-  border: 1px solid;
-  padding: 1vw;
-  color: var(--client);
-}
-.piece:hover {
-  transform: translateY(-5px);
-}
-.adjacent {
-  padding-block: 4vw;
-  border: none;
-}
-.adjacent a:last-child {
-  font-size: 1.6em;
-  text-align: right;
-}
-.up {
-  width: 3em;
 }
 .missing {
   text-align: center;
@@ -512,7 +366,7 @@ dialog {
   background: var(--bg);
   color: var(--fg);
 }
-html:has(dialog[open]) {
+html:has(dialog:modal) {
   overflow: hidden;
 }
 dialog section {
@@ -520,27 +374,6 @@ dialog section {
   flex-direction: column;
   min-height: 100%;
   justify-content: space-between;
-}
-.lightbox section {
-  height: 100%;
-  padding: 2vw;
-}
-.lightbox section > button {
-  align-self: flex-end;
-}
-.lightbox section > div {
-  position: relative;
-  flex: 1;
-}
-.lightbox img {
-  object-fit: contain;
-}
-.lightbox nav {
-  text-align: center;
-  gap: 1em;
-}
-.lightbox nav span {
-  margin: auto;
 }
 .drawer nav a {
   display: flex;
@@ -622,17 +455,11 @@ dialog section {
     width: 1.75em;
   }
   .bio,
-  .contactPage,
-  .intro,
-  .pieces,
-  .personal-projects .pieces,
-  .blaseball .pieces {
+  .contactPage {
     display: block;
   }
   .bio,
-  .contactPage,
-  .paper,
-  .projectHead {
+  .contactPage {
     padding-block: 7vw;
   }
   .bio figure {
@@ -659,52 +486,12 @@ dialog section {
   .invite .next {
     display: none;
   }
-  .projectHead h1 {
-    font-size: 9vw;
-    margin-block: 0.6em;
-  }
-  .projectHead section {
-    font-size: 14px;
-  }
-  .banner {
-    height: 68vw;
-  }
-  .intro h2 {
-    font-size: 10vw;
-    margin-bottom: 4vw;
-  }
-  .intro .swash {
-    width: 45%;
-  }
-  .intro p {
-    margin-bottom: 8vw;
-  }
-  .piece {
-    margin-bottom: 6vw;
-  }
-  .adjacent {
-    font-size: 14px;
-  }
-  .adjacent a:last-child {
-    font-size: 1.2em;
-  }
-  .adjacent .up {
-    display: none;
-  }
-  .personal-projects .piece {
-    width: 92%;
-    margin: 8vw auto;
-    padding: 3vw;
-  }
-  .blaseball .piece {
-    padding: 3vw;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
-  main > article,
+  main > article:not(.folio),
   .contactPage,
   .success,
   .drawer[open] {
@@ -899,14 +686,6 @@ html:not([data-theme="light"]) .success .mark {
 }
 html:not([data-theme="light"]) .send {
   color: var(--accent);
-}
-html:not([data-theme="light"]) .paper {
-  background: #21172a;
-  color: var(--color-ivory);
-  --focus: var(--color-chartreuse);
-}
-html:not([data-theme="light"]) .personal-projects .piece {
-  color: var(--color-ink);
 }
 html[data-theme="light"] body {
   --error: #82112e;

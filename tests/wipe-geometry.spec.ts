@@ -31,6 +31,9 @@ for (const view of ["grid", "index"]) {
         await page
           .locator(".themeButton")
           .evaluate((b: HTMLButtonElement) => b.click());
+        await page.waitForFunction(() =>
+          document.getAnimations().some((a) => a.id === "hero-wipe"),
+        );
         await page.evaluate(() => {
           const a = document.getAnimations().find((a) => a.id === "hero-wipe")!;
           a.pause();

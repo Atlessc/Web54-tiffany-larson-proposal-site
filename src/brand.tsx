@@ -19,7 +19,13 @@ export function Mark({
     />
   );
 }
-export function Signature({ large = false }: { large?: boolean }) {
+export function Signature({
+  large = false,
+  eager = false,
+}: {
+  large?: boolean;
+  eager?: boolean;
+}) {
   return (
     <Image
       className={large ? "signature" : "mini"}
@@ -29,6 +35,7 @@ export function Signature({ large = false }: { large?: boolean }) {
       width={large ? 2500 : 256}
       height={large ? 2085 : 214}
       sizes={large ? "(max-width:700px) 73vw, 42vw" : "80px"}
+      loading={eager ? "eager" : undefined}
       preload={large}
     />
   );
