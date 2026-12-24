@@ -68,9 +68,14 @@ test("wipe reveals stationary compositions from opposite edges and respects redu
         track.currentTime = 620;
         const after = position();
         track.finish();
-        return { before, after, mid, layer: effect.pseudoElement };
+        return {
+          before,
+          after,
+          mid,
+          layer: effect.target === document.querySelector("[data-wipe]"),
+        };
       });
-      expect(info.layer).toBe("::view-transition-new(root)");
+      expect(info.layer).toBe(true);
       expect(info.before).toEqual(info.after);
       expect(info.mid).toContain("C");
       expect(info.mid.replaceAll(" ", "")).toContain(

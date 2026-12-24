@@ -2,7 +2,13 @@ import { projects } from "./content";
 import { event } from "./events";
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const easing = "cubic-bezier(.22,.74,.18,1)";
-function play(el: Element, frames: Keyframe[], duration = 600, delay = 0) {
+function play(
+  el: Element,
+  frames: Keyframe[],
+  duration = 600,
+  delay = 0,
+  curve = easing,
+) {
   if (
     typeof el.animate === "function" &&
     !reduced() &&
@@ -12,13 +18,13 @@ function play(el: Element, frames: Keyframe[], duration = 600, delay = 0) {
       id: "work",
       duration,
       delay,
-      easing,
+      easing: curve,
       fill: "backwards",
     });
 }
 function settle(root: Element) {
   root.querySelector(".work svg")?.removeAttribute("mask");
-  root.querySelectorAll(".transfer").forEach((el) => el.remove());
+  root.querySelectorAll(".transfer,.departure").forEach((el) => el.remove());
   root.getAnimations?.({ subtree: true }).forEach((a) => {
     if (a.id === "preview") a.finish();
     if (a.id === "work") a.cancel();
@@ -39,28 +45,29 @@ function move(el: Element | null, from?: DOMRect) {
     680,
   );
 }
-function decorate(root: Element, skip = -1) {
+function decorate(root: Element) {
   for (const [j, a] of root.querySelectorAll(".rows a").entries()) {
     const delay = j * 55;
     for (const [n, item] of a
-      .querySelectorAll(".stockPiece,.printFace,.tapeStrip,.sticker,.caption")
+      .querySelectorAll(
+        ".stockPiece,.printFace,.tapeStrip,.smile,.sticker,.caption",
+      )
       .entries())
-      if (skip === -1 || (n < 3 && (n !== 1 || j !== skip)))
-        play(
-          item,
-          [
-            {
-              transform:
-                n === 2
-                  ? "scaleX(.02)"
-                  : "translateY(20px) rotate(-4deg) scale(.968)",
-              opacity: 0,
-            },
-            { transform: "none", opacity: 1 },
-          ],
-          [430, 460, 240, 290, 330][n],
-          delay + n * 70,
-        );
+      play(
+        item,
+        [
+          {
+            transform:
+              n === 2
+                ? "scaleX(.02)"
+                : "translateY(20px) rotate(-4deg) scale(.968)",
+            opacity: 0,
+          },
+          { transform: "none", opacity: 1 },
+        ],
+        [430, 460, 240, 290, 330, 320][n],
+        delay + n * 58,
+      );
   }
 }
 function face(root: Element, i: number) {
@@ -70,90 +77,257 @@ function face(root: Element, i: number) {
 }
 // Carry only already-decoded pixels. No cloned links, ids or additional image variants.
 function capture(el: Element) {
-  const image = el.querySelector("img");
+  const image =
+    el.querySelector(".previewFrame [aria-hidden=false] img") ||
+    el.querySelector("img");
+  if (!(image instanceof HTMLImageElement)) return;
   if (!image?.naturalWidth || reduced() || !el.animate) return;
   const rect = el.getBoundingClientRect();
   if (rect.bottom < 0 || rect.top > innerHeight) return;
   return { rect, src: image.currentSrc, angle: getComputedStyle(el).rotate };
 }
-function transfer(
-  root: HTMLElement,
-  source: ReturnType<typeof capture>,
-  target?: DOMRect,
-) {
-  if (!source) return;
-  const { rect, src, angle } = source;
+// The route's old artwork travels inside the destination frame. A single
+// transform owns both layers, and the top layer peels away once.
+function handoff(target: Element, source: ReturnType<typeof capture>) {
+  if (!source || reduced()) return;
   const img = new Image();
-  img.src = src;
+  img.className = "transfer";
   img.alt = "";
   img.inert = true;
   img.setAttribute("aria-hidden", "true");
-  img.className = "transfer";
+  img.src = source.src;
   Object.assign(img.style, {
-    position: "fixed",
-    left: rect.left + "px",
-    top: rect.top + "px",
-    width: rect.width + "px",
-    height: rect.height + "px",
-    maxWidth: "none",
+    position: "absolute",
+    inset: 0,
+    width: "100%",
+    height: "100%",
     objectFit: "cover",
     pointerEvents: "none",
-    zIndex: 3,
   });
+  target.append(img);
+  const peel = play(
+    img,
+    [{ clipPath: "inset(0)" }, { clipPath: "inset(0 0 0 101%)" }],
+    300,
+    205,
+  );
+  if (peel) peel.oncancel = peel.onfinish = () => img.remove();
+  else img.remove();
+}
+// Only the selected print crosses columns. Other identities leave or arrive
+// as whole rows, so no title can drift away from its number or paper.
+function reveal(node: Element, delay: number, ms = 300) {
+  play(
+    node,
+    [
+      { clipPath: "inset(-10% 101% -10% -8%)" },
+      { clipPath: "inset(-10% -8% -10% -8%)" },
+    ],
+    ms,
+    delay,
+  );
+}
+
+function depart(root: HTMLElement, index: number, grid: boolean) {
+  const rows = root.querySelector<HTMLElement>(".studio .rows")!;
+  const bounds = rows.getBoundingClientRect();
+  const layer = document.createElement("div");
+  layer.className = "departure " + (grid ? "gridMode" : "indexMode");
+  layer.inert = true;
+  layer.setAttribute("aria-hidden", "true");
+  const board = root.getBoundingClientRect();
+  Object.assign(layer.style, {
+    left: bounds.left - board.left + "px",
+    top: bounds.top - board.top + "px",
+    width: bounds.width + "px",
+  });
+  const copy = rows.cloneNode(true) as HTMLElement;
+  copy.className = "leaves projectList";
+  copy.querySelectorAll("a").forEach((link, j) => {
+    link.removeAttribute("href");
+    link.removeAttribute("aria-label");
+    if (!grid) link.querySelector(".boardArt")?.remove();
+    if (grid && j === index) link.querySelector(".printFace")?.remove();
+  });
+  layer.append(copy);
+  root.append(layer);
+  const fade = play(layer, [{ opacity: 1 }, { opacity: 0 }], grid ? 230 : 160);
+  if (!fade) {
+    layer.remove();
+    return;
+  }
+  fade.oncancel = fade.onfinish = () => layer.remove();
+  copy.querySelectorAll("a").forEach((leaf, j) => {
+    play(
+      leaf,
+      [
+        { transform: "none" },
+        {
+          transform: grid ? "translateY(-6px) scale(.976)" : "translateX(-8px)",
+          opacity: 0,
+        },
+      ],
+      190,
+      8 * j,
+    );
+  });
+}
+
+function carry(
+  root: HTMLElement,
+  source: NonNullable<ReturnType<typeof capture>>,
+  target: Element,
+) {
+  const board = root.getBoundingClientRect();
+  const end = target.getBoundingClientRect();
+  const img = new Image();
+  img.alt = "";
+  img.src = source.src;
+  img.className = "transfer carry";
+  img.inert = true;
+  img.setAttribute("aria-hidden", "true");
   root.append(img);
-  const dx = target
-    ? target.left - rect.left + (target.width - rect.width) / 2
-    : 0;
-  const dy = target
-    ? target.top - rect.top + (target.height - rect.height) / 2
-    : -30;
-  const end = target ? target.width / rect.width : 0.76;
-  const animation = play(
+  // The frame changes shape, the picture always uses its native aspect ratio.
+  const pose = (r: DOMRect, angle: string) => ({
+    transform: `translate(${r.left - board.left}px,${r.top - board.top}px) rotate(${angle === "none" ? "0deg" : angle})`,
+    width: r.width + "px",
+    height: r.height + "px",
+  });
+  const finish = pose(end, getComputedStyle(target).rotate);
+  const flight = play(
     img,
     [
       {
-        transform: "rotate(" + (angle === "none" ? "0deg" : angle) + ")",
-        opacity: 1,
+        ...pose(source.rect, source.angle),
+        clipPath: "inset(0)",
+        offset: 0,
+        easing,
       },
-      { transform: `translate(${dx}px,${dy}px) scale(${end})`, opacity: 0 },
+      { ...finish, clipPath: "inset(0)", offset: 0.69, easing: "ease-in-out" },
+      { ...finish, clipPath: "inset(0 0 0 101%)", offset: 1 },
     ],
-    target ? 620 : 340,
+    660,
+    0,
+    "linear",
   );
-  if (animation) animation.onfinish = animation.oncancel = () => img.remove();
-  else img.remove();
+  if (!flight) {
+    img.remove();
+    return;
+  }
+  flight.oncancel = flight.onfinish = () => img.remove();
+  play(target, [{ opacity: 0 }, { opacity: 1 }], 40, 404);
 }
-export function reflow(root: HTMLElement, i: number, change: () => void) {
-  const selector = ".workHead h2,.viewRing,.sticker,.titleText";
-  const rects = Array.from(root.querySelectorAll(selector), (e) =>
-    e.getBoundingClientRect(),
-  );
-  const from = face(root, i)?.getBoundingClientRect();
-  const opening = !root.querySelector(".preview");
-  const prints = Array.from(
-    root.querySelectorAll(opening ? ".printFace" : ".preview>a"),
-    capture,
-  );
 
+export function reflow(root: HTMLElement, i: number, change: () => void) {
+  const studio = root.querySelector<HTMLElement>(".studio")!;
+  const grid = !studio.querySelector(".preview");
+  const head = studio.querySelector(".workHead h2")!;
+  const buttons = studio.querySelector(".modes")!;
+  const heading = head.getBoundingClientRect(),
+    controls = buttons.getBoundingClientRect();
+  const height = root.offsetHeight;
+  const active = root.querySelector<HTMLImageElement>(".carry");
+  const source = active
+    ? { src: active.src, angle: "none", rect: active.getBoundingClientRect() }
+    : capture(face(studio, i));
+  const moving = !!active;
   settle(root);
+  if (reduced() || !root.animate || document.documentElement.dataset.intent) {
+    change();
+    return;
+  }
+  if (!moving) depart(root, i, grid);
+  // Reserve the current document height only until the shorter layout can
+  // take over. The browser clamps scroll gradually at its natural limit.
+  root.style.minHeight = height + "px";
   change();
-  if (root.querySelector(".preview"))
+  const natural = studio.offsetHeight;
+  if (height > natural)
     play(
-      root.querySelector(".legend")!,
+      root,
+      [{ minHeight: height + "px" }, { minHeight: natural + "px" }],
+      680,
+    );
+  root.style.removeProperty("min-height");
+  const target = face(studio, i);
+  move(head, heading);
+  move(buttons, controls);
+  reveal(buttons.querySelector(".viewRing")!, 390, 330);
+  if (source) carry(root, source, target);
+  else if (grid) reveal(target, 110, 410);
+  const rows = studio.querySelectorAll(".rows a");
+  if (grid) {
+    rows.forEach((row, j) => {
+      reveal(row, 250 + j * 40, 290);
+      if (i === j)
+        play(
+          row,
+          [{ backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%" }],
+          260,
+          535,
+        );
+    });
+    const legend = studio.querySelector(".legend")!;
+    play(
+      legend,
       [
-        { opacity: 0, transform: "translateY(16px)" },
+        { opacity: 0, transform: "translateY(10px)" },
         { opacity: 1, transform: "none" },
       ],
-      340,
-      250,
+      290,
+      425,
     );
-  else decorate(root, i);
-  const to = face(root, i)?.getBoundingClientRect();
-  prints.forEach((source, j) =>
-    transfer(root, source, !opening || j === i ? to : undefined),
-  );
-
-  root.querySelectorAll(selector).forEach((el, j) => move(el, rects[j]));
-  move(face(root, i), from);
+    studio.querySelectorAll(".samples img").forEach((img, j) =>
+      play(
+        img,
+        [
+          { opacity: 0, translate: "0 10px" },
+          { opacity: 1, translate: "none" },
+        ],
+        280,
+        480 + j * 42,
+      ),
+    );
+  } else {
+    reveal(studio.querySelector(".sweeps")!, 125, 610);
+    rows.forEach((row, j) => {
+      const at = 160 + j * 32;
+      if (j !== i || !source)
+        play(
+          row.querySelector(".printFace")!,
+          [
+            { opacity: 0, transform: "translateY(-11px) scale(1.012)" },
+            { opacity: 1, transform: "none" },
+          ],
+          375,
+          at,
+        );
+      for (const part of row.querySelectorAll(
+        ".stockPiece,.tapeStrip,.smile,.sticker,.caption",
+      )) {
+        const caption = part.matches(".caption");
+        const delay = part.matches(".stockPiece")
+          ? at
+          : caption
+            ? at + 165
+            : at + 290;
+        play(
+          part,
+          [
+            {
+              opacity: 0,
+              transform: caption
+                ? "translateY(9px)"
+                : "scale(.955) rotate(-2deg)",
+            },
+            { opacity: 1, transform: "none" },
+          ],
+          caption ? 325 : 245,
+          delay,
+        );
+      }
+    });
+  }
 }
 let previous:
   | {
@@ -180,7 +354,7 @@ export function remember(i: number) {
 export function arrive(banner: HTMLElement) {
   const item = previous;
   if (!item) return;
-  transfer(banner.parentElement!, item.source, banner.getBoundingClientRect());
+  handoff(banner, item.source);
   move(banner, item.from);
   const heading = banner.parentElement?.querySelector(".projectHead");
   if (heading)
@@ -208,7 +382,7 @@ export function restore(root: HTMLElement, select: (i: number) => void) {
     window.scrollTo({ top: item.y, behavior: "instant" });
     root.querySelectorAll("a")[item.i]?.focus({ preventScroll: true });
     const destination = face(root, item.i);
-    transfer(root, item.source, destination.getBoundingClientRect());
+    handoff(destination, item.source);
     move(destination, item.back);
   });
   return true;
@@ -280,7 +454,7 @@ export function enterBoard(root: HTMLElement, saved: boolean) {
     const r = print.getBoundingClientRect();
     print.style.setProperty(
       "--tilt",
-      ((e.clientX - r.left) / r.width - 0.5) * 7 + "deg",
+      ((e.clientX - r.left) / r.width - 0.5) * 3 + "deg",
     );
   }
   const media = matchMedia("(prefers-reduced-motion: reduce)");

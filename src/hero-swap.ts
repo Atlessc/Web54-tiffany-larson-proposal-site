@@ -4,6 +4,7 @@ const settle = "cubic-bezier(.22,1,.36,1)";
 const reduce = () => matchMedia("(prefers-reduced-motion: reduce)");
 const light = () => document.documentElement.dataset.theme === "light";
 let current: ReturnType<typeof controller> | undefined;
+let wipe: ReturnType<typeof startWipe> | undefined;
 let visited = false;
 
 function controller(hero: HTMLElement) {
@@ -16,7 +17,7 @@ function controller(hero: HTMLElement) {
     speed = 1;
   let pending: (() => void) | undefined;
   let deadline: number | undefined;
-  let wipe: ReturnType<typeof startWipe> | undefined;
+
   function stop() {
     wipe?.finish();
     wipe = undefined;
@@ -218,26 +219,6 @@ function controller(hero: HTMLElement) {
       );
     }
   }
-  function exchange(theme: Theme, sync: () => void) {
-    if (wipe?.active) {
-      wipe.reverse(theme);
-      return;
-    }
-    stop();
-    window.dispatchEvent(new Event("work-settle"));
-    if (
-      motion.matches ||
-      !document.startViewTransition ||
-      !CSS.supports("clip-path", 'path("M0 0 H1 V1 Z")')
-    ) {
-      document.documentElement.dataset.theme = theme;
-      sync();
-      return;
-    }
-    wipe = startWipe(theme, sync, () => {
-      wipe = undefined;
-    });
-  }
   function leave(go: () => void) {
     if (motion.matches || hero.getBoundingClientRect().bottom < 48)
       return false;
@@ -325,7 +306,6 @@ function controller(hero: HTMLElement) {
   }
   return {
     mount,
-    exchange,
     leave,
     stop,
     cancel: () => {
@@ -342,14 +322,28 @@ export function mountHero(hero: HTMLElement) {
     if (current === instance) current = undefined;
   };
 }
+export function finishWipe() {
+  wipe?.finish();
+}
 export function swapTheme(theme: Theme, sync: () => void) {
-  if (current)
-    try {
-      current.exchange(theme, sync);
+  try {
+    if (wipe?.active) return wipe.reverse(theme);
+    current?.stop();
+    window.dispatchEvent(new Event("work-settle"));
+    if (
+      !reduce().matches &&
+      typeof Element.prototype.attachShadow === "function" &&
+      typeof Element.prototype.animate === "function" &&
+      CSS.supports("clip-path", 'path("M0 0 H1 V1 Z")')
+    ) {
+      wipe = startWipe(theme, sync, () => {
+        wipe = undefined;
+      });
       return;
-    } catch {
-      current.stop();
     }
+  } catch {
+    finishWipe();
+  }
   document.documentElement.dataset.theme = theme;
   sync();
 }

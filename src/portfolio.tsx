@@ -1,4 +1,5 @@
 "use client";
+import { PreviewArt } from "./preview-art";
 import Image from "next/image";
 import Link from "next/link";
 import { useSyncExternalStore, useLayoutEffect, useRef, useState } from "react";
@@ -16,8 +17,7 @@ import {
 } from "./work-motion";
 
 function Preview({ i, select }: { i: number; select: (j: number) => void }) {
-  const p = projects[i],
-    [loaded, show] = useState(i);
+  const p = projects[i];
   return (
     <div className="preview">
       <Link
@@ -25,52 +25,10 @@ function Preview({ i, select }: { i: number; select: (j: number) => void }) {
         aria-label={"View " + p.name}
         onNavigate={() => remember(i)}
       >
-        <div>
-          <Image
-            src={projects[loaded].cover}
-            alt={projects[loaded].name}
-            fill
-            sizes="(max-width:700px) 94vw,51vw"
-          />
-        </div>
-        {i !== loaded && (
-          <div key={i} className="incoming">
-            <Image
-              src={p.cover}
-              alt=""
-              fill
-              sizes="(max-width:700px) 94vw,51vw"
-              onLoad={(e) => {
-                const el = e.currentTarget.parentElement!;
-                if (!el.animate || document.documentElement.dataset.intent) {
-                  show(i);
-                  return;
-                }
-                const a = el.animate(
-                  [
-                    { clipPath: "polygon(0 0,0 0,0 100%,0 100%)" },
-                    { clipPath: "polygon(0 0,126% 0,100% 100%,0 100%)" },
-                  ],
-                  {
-                    id: "preview",
-                    duration: matchMedia("(prefers-reduced-motion:reduce)")
-                      .matches
-                      ? 0
-                      : 390,
-                    easing: "ease-out",
-                    fill: "both",
-                  },
-                );
-                a.onfinish = () => {
-                  if (el.isConnected) show(i);
-                };
-              }}
-            />
-          </div>
-        )}
+        <PreviewArt index={i} />
       </Link>
       <div className="legend">
-        <span aria-live="polite">
+        <span aria-live="polite" key={i}>
           {p.number} / {p.name}
           <br />
           {p.category}
@@ -89,7 +47,7 @@ function Preview({ i, select }: { i: number; select: (j: number) => void }) {
         </Link>
       </div>
       {p.labels.length >= 3 ? (
-        <div className="samples">
+        <div className="samples" key={p.slug}>
           {(i ? [0, 1, 2] : [1, 2, 5]).map((n) => (
             <Image
               key={n}
@@ -198,11 +156,14 @@ export function Work() {
             </svg>
           </div>
         </div>
-        <div className="rows">
+        <div className="rows projectList">
           {projects.map((p, j) => (
             <Link
               href={p.path}
               key={p.slug}
+              style={
+                { "--tear": "url(#edge-" + j + ")" } as React.CSSProperties
+              }
               aria-label={p.number + " " + p.name}
               className={j === i ? "active" : ""}
               onNavigate={() => {

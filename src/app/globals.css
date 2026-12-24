@@ -22,7 +22,7 @@ body {
     sans-serif;
   letter-spacing: -0.025em;
   overflow-wrap: anywhere;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;

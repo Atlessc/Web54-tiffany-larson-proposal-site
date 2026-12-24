@@ -14,10 +14,7 @@ async function freeze(page: Page, time: number) {
     await new Promise((r) =>
       requestAnimationFrame(() => requestAnimationFrame(r)),
     );
-    const css = getComputedStyle(
-      document.documentElement,
-      "::view-transition-new(root)",
-    );
+    const css = getComputedStyle(document.querySelector("[data-wipe]")!);
     return [css.opacity, css.mixBlendMode];
   }, time);
 }
@@ -72,17 +69,42 @@ test("the moving root mask keeps Meximodo and Work registered", async ({
 
   for (const time of [580, 320]) {
     await page.locator(".themeButton").click();
-    // Compare the same snapshot pipeline at 0% and at the ring crossing.
-    // WebKit rasterizes a captured layer differently from a resting page.
+    // Compare the actual surface at zero and during the crossing.
     await freeze(page, 0);
     const original = await preview();
     expect(await freeze(page, time)).toEqual(["1", "normal"]);
     expect(await page.evaluate(workRects)).toEqual(rects);
     const frame = await preview();
-    let differences = 0;
-    for (let i = 0; i < frame.length; i++)
+    // Exclude only the antialiased edge. Firefox rounds alpha differently
+    // on the path itself even when the two full crops match byte for byte.
+    const edge = await page.evaluate(() => {
+      const css = getComputedStyle(
+        document.querySelector("[data-wipe]")!,
+      ).clipPath;
+      const path = new Path2D(css.slice(6, -2));
+      const ctx = document.createElement("canvas").getContext("2d")!;
+      return Array.from({ length: 350 }, (_, y) => {
+        let low = 0,
+          high = 1340;
+        const left = ctx.isPointInPath(path, 1, 540 + y + 0.5);
+        while (high - low > 1) {
+          const x = Math.floor((low + high) / 2);
+          if (ctx.isPointInPath(path, x, 540 + y + 0.5) === left) low = x;
+          else high = x;
+        }
+        return low - 670;
+      });
+    });
+    let differences = 0,
+      checked = 0;
+    for (let i = 0; i < frame.length; i++) {
+      const pixel = Math.floor(i / 3);
+      if (Math.abs((pixel % 620) - edge[Math.floor(pixel / 620)]) <= 1)
+        continue;
+      checked++;
       if (Math.abs(frame[i] - original[i]) > 4) differences++;
-    expect(differences / frame.length).toBeLessThan(0.001);
+    }
+    expect(differences / checked).toBeLessThan(0.001);
     await finish(page);
     expect(await page.evaluate(workRects)).toEqual(rects);
   }
@@ -144,8 +166,8 @@ test("unsupported browsers switch immediately without a stale overlay", async ({
   page,
 }) => {
   await page.addInitScript(() =>
-    Object.defineProperty(document, "startViewTransition", {
-      value: undefined,
+    Object.defineProperty(CSS, "supports", {
+      value: () => false,
     }),
   );
   await page.goto("/");

@@ -494,14 +494,7 @@ html[data-theme="light"] .stage {
   }
 }
 
-/* Show the two complete viewport renders at natural size. Only the incoming
-   render is clipped, so the seam never needs a stroke or a crossfade. */
-html[data-intent]::view-transition {
-  pointer-events: none;
-}
-html[data-intent]::view-transition-group(root),
-html[data-intent]::view-transition-old(root),
-html[data-intent]::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+/* Keep the overhanging arrow above the board's positioned motion layer. */
+.hero:has(+ #work) {
+  z-index: 1;
 }

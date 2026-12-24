@@ -1,4 +1,8 @@
+body:has(#work) {
+  justify-content: flex-start;
+}
 #work {
+  position: relative;
   --lime: #cbff22;
   --sweep: #ce91ec;
   --paper: #301b3c;
@@ -114,7 +118,7 @@ html[data-theme="light"] #work {
   color: var(--lime);
   pointer-events: none;
 }
-.rows {
+.projectList {
   display: grid;
   grid-template-columns: repeat(3, 30.2%);
   justify-content: space-between;
@@ -122,7 +126,7 @@ html[data-theme="light"] #work {
   row-gap: 8.7cqw;
   padding-bottom: 10cqw;
 }
-.rows a {
+.projectList a {
   position: relative;
   display: block;
   container-type: inline-size;
@@ -164,7 +168,12 @@ html[data-theme="light"] #work {
   height: 14%;
   left: 15%;
   top: -3%;
-  background: url(/images/brand/fiber.svg), var(--tint, #da98ec);
+  background:
+    linear-gradient(119deg, transparent 48%, #ffffff50 49%, transparent 51%),
+    url(/images/brand/fiber.svg), var(--tint, #da98ec);
+  box-shadow:
+    inset 0 2px #fff4,
+    inset 0 -2px #51361522;
   opacity: 0.83;
   rotate: -16deg;
   clip-path: polygon(
@@ -181,41 +190,41 @@ html[data-theme="light"] #work {
     2% 34%
   );
 }
-.rows a:first-child img {
+.projectList a:first-child img {
   clip-path: polygon(0 0, 100% 0, 100% 77%, 82% 100%, 0 100%);
 }
-.rows a:first-child .printFace {
+.projectList a:first-child .printFace {
   border-bottom-right-radius: 20%;
   background: linear-gradient(136deg, #fff3dc 89%, #926d52 90%, #fff5d9 94%);
 }
-.rows a:nth-child(even),
-.rows a:nth-child(5) {
+.projectList a:nth-child(even),
+.projectList a:nth-child(5) {
   --tint: #fff16b;
   --turn: 3deg;
 }
-.rows a:nth-child(2) .printFace {
+.projectList a:nth-child(2) .printFace {
   inset: 0 7% 0 6%;
 }
-.rows a:nth-child(2) .stockPiece {
+.projectList a:nth-child(2) .stockPiece {
   inset: -6% 50% 27% 1%;
   rotate: -10deg;
   background:
     repeating-linear-gradient(0deg, #ae9978 0 1px, transparent 1px 18px),
     repeating-linear-gradient(90deg, #ae9978 0 1px, #fff5dd 1px 18px);
 }
-.rows a:nth-child(2) .tapeStrip {
+.projectList a:nth-child(2) .tapeStrip {
   left: 46%;
   rotate: -8deg;
 }
-.rows a:nth-child(3) {
+.projectList a:nth-child(3) {
   --turn: 3.5deg;
 }
-.rows a:nth-child(3) .stockPiece {
+.projectList a:nth-child(3) .stockPiece {
   inset: -10% 2% 25% 30%;
   rotate: -9deg;
   background: radial-gradient(#e69900 24%, transparent 26%) 0 0/12px 12px;
 }
-.rows a:nth-child(3) .tapeStrip {
+.projectList a:nth-child(3) .tapeStrip {
   left: 64%;
   rotate: 12deg;
 }
@@ -226,34 +235,34 @@ html[data-theme="light"] #work {
   rotate: 9deg;
   filter: drop-shadow(1px 3px 2px #16092288);
 }
-.rows a:nth-child(4) {
+.projectList a:nth-child(4) {
   --turn: -2deg;
   --tint: #d598ee;
 }
-.rows a:nth-child(4) .stockPiece {
+.projectList a:nth-child(4) .stockPiece {
   inset: 9% 3% 0 -1%;
 }
-.rows a:nth-child(4) .tapeStrip {
+.projectList a:nth-child(4) .tapeStrip {
   left: 21%;
 }
-.rows a:nth-child(5) .printFace {
+.projectList a:nth-child(5) .printFace {
   inset: 0 15% 0 16%;
 }
-.rows a:nth-child(5) .stockPiece {
+.projectList a:nth-child(5) .stockPiece {
   inset: 0 23% 6% 12%;
   background: repeating-linear-gradient(#ffdb78 0 14px, #bd9246 15px);
   rotate: -5deg;
 }
-.rows a:nth-child(5) .tapeStrip {
+.projectList a:nth-child(5) .tapeStrip {
   top: 94%;
   left: 55%;
 }
-.rows a:nth-child(6) .stockPiece {
+.projectList a:nth-child(6) .stockPiece {
   background: #ff8aba;
   inset: 0 16% 0 1%;
   rotate: -10deg;
 }
-.rows a:nth-child(6) .tapeStrip {
+.projectList a:nth-child(6) .tapeStrip {
   left: 39%;
   rotate: 12deg;
 }
@@ -290,33 +299,29 @@ html[data-theme="light"] #work {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, #fff6e6, #ffedd2);
+  background:
+    linear-gradient(115deg, #fff6e6ea, #ffedd2ec), url(/images/brand/fiber.svg),
+    #fff2d9;
+  box-shadow: inset 0 -3px 1px #ab76412b;
 
   z-index: -1;
 }
-.rows a:nth-child(even) .caption {
+.projectList a:nth-child(even) .caption {
   rotate: 0.65deg;
 }
 .caption .outbound {
   width: 1.14em;
 }
-.rows a:nth-child(3) .titleText {
+.projectList a:nth-child(3) .titleText {
   max-width: 77%;
 }
 .printFace,
 .stockPiece,
 .caption:before {
-  mask:
-    radial-gradient(circle at 50% 0, transparent 1.6px, black 2px) top/7px 100%,
-    radial-gradient(circle at 50% 100%, transparent 1.9px, black 2.3px)
-      bottom/9px 100%,
-    radial-gradient(circle at 0 50%, transparent 1.7px, black 2px) left/100% 8px,
-    radial-gradient(circle at 100% 50%, transparent 1.4px, black 2px) right/100%
-      6px;
-  mask-composite: intersect;
+  clip-path: var(--tear);
 }
 @media (max-width: 999px) {
-  .rows {
+  .projectList {
     grid-template-columns: repeat(2, 46%);
     row-gap: 14cqw;
     margin-top: 14cqw;
@@ -336,7 +341,7 @@ html[data-theme="light"] #work {
     width: 86%;
     padding-top: 10vw;
   }
-  .rows {
+  .projectList {
     grid-template-columns: 100%;
     row-gap: 26cqw;
     margin: 22cqw auto 0;
@@ -360,13 +365,14 @@ html[data-theme="light"] #work {
     width: 180%;
     left: -30%;
   }
-  .rows a:nth-child(even) {
+  .projectList a:nth-child(even) {
     width: 95%;
     margin-left: auto;
   }
 }
-html[data-view="index"] {
-  .studio {
+html[data-view="index"] .studio,
+.departure.indexMode {
+  & {
     width: 94%;
     display: grid;
     grid-template-columns: 42% 54%;
@@ -396,14 +402,14 @@ html[data-view="index"] {
   .viewRing {
     right: 4.6em;
   }
-  .rows {
+  .projectList {
     display: block;
     grid-column: 1;
     margin: 0;
     padding: 0;
     max-width: none;
   }
-  .rows a {
+  .projectList a {
     display: flex;
     align-items: center;
     width: 100%;
@@ -413,12 +419,12 @@ html[data-view="index"] {
     gap: 0.52em;
     min-height: 56px;
   }
-  .rows a.active {
+  .projectList a.active {
     color: var(--accent);
   }
   .sticker,
   .caption,
-  .rows a:nth-child(even) .caption {
+  .projectList a:nth-child(even) .caption {
     position: static;
     filter: none;
     rotate: none;
@@ -442,17 +448,17 @@ html[data-view="index"] {
   .sticker .mark {
     filter: none;
   }
-  .rows a:nth-child(3) .titleText {
+  .projectList a:nth-child(3) .titleText {
     max-width: none;
     font-size: 0.88em;
   }
-  .rows .outbound {
+  .projectList .outbound {
     opacity: 0;
   }
-  .rows :is(.active, a:hover, a:focus-visible) .outbound {
+  .projectList :is(.active, a:hover, a:focus-visible) .outbound {
     opacity: 1;
   }
-  &[data-theme="light"] .rows a.active {
+  &:is(html[data-theme="light"] *) .projectList a.active {
     background: linear-gradient(var(--lime), var(--lime)) no-repeat;
     box-shadow:
       -0.24em 0 var(--lime),
@@ -472,12 +478,12 @@ html[data-view="index"] {
       margin-left: 1em;
       align-self: flex-start;
     }
-    .rows a {
+    .projectList a {
       font-size: max(18px, 2.2vw);
     }
   }
   @media (max-width: 700px) {
-    .studio {
+    & {
       display: flex;
       flex-direction: column;
       width: 88%;
@@ -493,13 +499,10 @@ html[data-view="index"] {
       flex-wrap: wrap;
       gap: 0.5em;
     }
-    .rows {
+    .projectList {
       margin-top: 2em;
     }
   }
-}
-.incoming {
-  clip-path: inset(0 100% 0 0);
 }
 .samples {
   display: flex;
@@ -518,21 +521,21 @@ html[data-view="index"] {
   .caption,
   .tapeStrip,
   .modes button {
-    transition: transform 0.32s var(--ease);
+    transition: transform 0.37s var(--ease);
   }
-  .gridMode .rows a:is(:hover, :focus-visible) {
+  .gridMode .projectList a:is(:hover, :focus-visible) {
     .boardArt {
-      transform: perspective(950px) translateY(-3%) rotateY(var(--tilt, 2deg))
-        rotate(-1deg);
+      transform: perspective(950px) translateY(-6px) rotateY(var(--tilt, 0deg))
+        rotate(-0.45deg) scale(1.009);
     }
     .sticker {
-      transform: translateY(-14%) rotate(-6deg) scale(1.055);
+      transform: translateY(-6px) rotate(-2deg) scale(1.015);
     }
     .caption {
-      transform: translateY(-5%) rotate(0.8deg);
+      transform: translateY(-2px) rotate(0.32deg);
     }
     .tapeStrip {
-      transform: rotate(4deg);
+      transform: rotate(0.45deg);
     }
   }
   .modes button:hover {
@@ -556,12 +559,12 @@ html[data-theme="light"] .gridMode .inkLayer {
 .indexMode .sticker .inkLayer {
   display: none;
 }
-.gridMode .rows a:nth-child(2) .sticker,
-.gridMode .rows a:nth-child(5) .sticker {
+.gridMode .projectList a:nth-child(2) .sticker,
+.gridMode .projectList a:nth-child(5) .sticker {
   top: -9%;
   left: 1%;
 }
-.gridMode .rows a:nth-child(3n) .sticker {
+.gridMode .projectList a:nth-child(3n) .sticker {
   top: -8%;
 }
 .smile {
@@ -581,8 +584,8 @@ html[data-theme="light"] .gridMode .inkLayer {
     aspect-ratio: 1;
     top: 6%;
   }
-  .rows a:nth-child(3):before,
-  .rows a:nth-child(5):before {
+  .gridMode .projectList a:nth-child(3):before,
+  .gridMode .projectList a:nth-child(5):before {
     content: "";
     position: absolute;
     inset: -18% -35% -75%;
@@ -594,7 +597,7 @@ html[data-theme="light"] .gridMode .inkLayer {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .indexMode .rows a.active {
+  .indexMode .projectList a.active {
     animation: marker 0.35s var(--ease);
   }
   @keyframes marker {
@@ -633,16 +636,161 @@ html[data-view="index"] .samples {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .gridMode .rows a:active .boardArt {
+  .gridMode .projectList a:active .boardArt {
     transform: translateY(-4%) scale(1.025);
   }
-  .gridMode .rows a:active :is(.caption, .sticker) {
+  .gridMode .projectList a:active :is(.caption, .sticker) {
     transform: scale(0.95);
   }
 }
 /* Parser bootstrap expires even if the app bundle stalls. */
 @media (prefers-reduced-motion: no-preference) {
-  html[data-board="pending"] #work :is(.workHead h2, .rows, .sweeps) {
+  html[data-board="pending"]
+    #work
+    :is(.workHead h2, .sweeps, .boardArt, .caption, .sticker) {
     opacity: 0;
+  }
+}
+.departure,
+.carry {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+.departure .leaves {
+  width: 100%;
+  max-width: none;
+}
+.departure.indexMode .leaves {
+  display: block;
+}
+.departure .leaves a {
+  pointer-events: none;
+}
+.carry {
+  top: 0;
+  left: 0;
+  max-width: none;
+  object-fit: cover;
+  z-index: 2;
+}
+.workHead {
+  z-index: 3;
+  pointer-events: none;
+}
+.workHead button {
+  pointer-events: auto;
+}
+html[data-view="index"] .studio .workHead {
+  z-index: 3;
+}
+.previewFrame {
+  background: var(--paper);
+}
+.loadingNote,
+.unavailable {
+  display: none;
+}
+.previewFrame[data-status="loading"] .loadingNote,
+.previewFrame[data-status="error"] .unavailable {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1em;
+  background: var(--paper);
+  color: var(--fg);
+  text-align: center;
+}
+.previewFrame[data-status="loading"] .loadingNote {
+  animation: notice 0.18s 0.2s backwards;
+}
+@keyframes notice {
+  from {
+    opacity: 0;
+  }
+}
+.previewFrame[data-status="error"] [data-cover] {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .legend span,
+  .samples img,
+  .indexMode .active .outbound {
+    animation: resolve 0.24s var(--ease) backwards;
+  }
+  .samples img {
+    animation-duration: 0.36s;
+  }
+  .samples img:nth-child(2) {
+    animation-delay: 0.04s;
+  }
+  .samples img:nth-child(3) {
+    animation-delay: 0.08s;
+  }
+  @keyframes resolve {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+}
+.gridMode .rows a:nth-child(2n) .tapeStrip {
+  opacity: 0.78;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    97% 22%,
+    99% 44%,
+    98% 62%,
+    100% 81%,
+    97% 100%,
+    0 100%,
+    2% 71%,
+    1% 51%,
+    3% 32%
+  );
+}
+.gridMode .rows a:nth-child(3n) .caption {
+  rotate: -0.2deg;
+}
+
+#work .departure {
+  display: block;
+  padding: 0;
+  container-type: inline-size;
+}
+#work .departure .leaves {
+  margin: 0;
+  padding: 0;
+}
+
+/* Preserve the entire portrait poster within the landscape preview. */
+.previewFrame [data-cover="4"] {
+  background: url(/images/brand/fiber.svg), var(--paper);
+}
+.previewFrame [data-cover="4"] img {
+  object-fit: contain;
+}
+@media (prefers-reduced-motion: reduce) {
+  .previewFrame[data-status="loading"] .loadingNote {
+    animation: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .gridMode .rows a {
+    isolation: isolate;
+  }
+  .gridMode .rows a:after {
+    content: "";
+    position: absolute;
+    inset: 8% 10% 28%;
+    z-index: -1;
+    box-shadow: 0 15px 26px var(--shadow);
+    opacity: 0;
+    transition: opacity 0.38s var(--ease);
+  }
+  .gridMode .rows a:is(:hover, :focus-visible):after {
+    opacity: 0.75;
   }
 }

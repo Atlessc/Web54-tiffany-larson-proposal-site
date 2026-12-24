@@ -1,5 +1,5 @@
 "use client";
-import { swapTheme } from "./hero-swap";
+import { finishWipe, swapTheme } from "./hero-swap";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
@@ -12,7 +12,10 @@ function syncChrome() {
 
 export function ThemeToggle() {
   const path = usePathname();
-  useEffect(syncChrome, [path]);
+  useEffect(() => {
+    syncChrome();
+    return finishWipe;
+  }, [path]);
   function toggle() {
     const root = document.documentElement;
     const theme =

@@ -45,83 +45,154 @@ function edgeFrames(toLight: boolean) {
   });
 }
 
+// Each shadow tree has its own SVG fragment namespace. Share immutable rules
+// between wipes, while letting development stylesheet edits take effect.
+const copies = new WeakMap<CSSStyleSheet, CSSStyleSheet>();
+function presentationStyles(sheet: CSSStyleSheet) {
+  const cached = copies.get(sheet);
+  if (cached && process.env.NODE_ENV === "production") return cached;
+  const copy = new CSSStyleSheet({ media: sheet.media.mediaText });
+  copy.replaceSync(
+    // Fonts are already registered on the document. Replaying relative
+    // font URLs from an inline sheet resolves them against the page.
+    Array.from(sheet.cssRules)
+      .filter((rule) => rule.type !== CSSRule.FONT_FACE_RULE)
+      .map((rule) => rule.cssText)
+      .join("\n")
+      .replaceAll(":root", "html"),
+  );
+  copies.set(sheet, copy);
+  return copy;
+}
+
+function present(host: HTMLElement, theme: Theme, x: number, y: number) {
+  const root = document.documentElement;
+  const tree = host.attachShadow({ mode: "closed" });
+  // Mounting the presentation must never replay the page and sample entrances.
+  const still = new CSSStyleSheet();
+  still.replaceSync(
+    "*, *::before, *::after { animation: none !important; transition: none !important }",
+  );
+  tree.adoptedStyleSheets = Array.from(document.styleSheets)
+    .filter((s) => !s.disabled)
+    .map(presentationStyles)
+    .concat(still);
+  const html = root.cloneNode(false) as HTMLElement;
+  html.dataset.theme = theme;
+  delete html.dataset.intent;
+  html.style.cssText = `display:block;position:absolute;left:${-x}px;top:${-y}px;width:${root.clientWidth}px`;
+  const body = document.body.cloneNode(false) as HTMLElement;
+  // Copy only the layout's content and footer wrappers, excluding runtime
+  // siblings. Native cloning carries input values without React listeners.
+  for (const selector of ["#main", "body > div > footer"]) {
+    const source = document.querySelector(selector)!.parentElement!;
+    const copy = source.cloneNode(true) as HTMLElement;
+    copy
+      .querySelectorAll(
+        "script,style,link,iframe,object,embed,dialog,.transfer,[autofocus]",
+      )
+      .forEach((e) => e.remove());
+    copy.querySelectorAll("form").forEach((f) => (f.onsubmit = () => false));
+    body.append(copy);
+  }
+  html.append(body);
+  tree.append(html);
+  document.body.append(host);
+  host.style.backgroundColor = getComputedStyle(body).backgroundColor;
+  const fields = document.querySelectorAll("textarea,select");
+  body.querySelectorAll("textarea,select").forEach((el, i) => {
+    el.scrollTop = fields[i].scrollTop;
+    if (el instanceof HTMLSelectElement)
+      el.selectedIndex = (fields[i] as HTMLSelectElement).selectedIndex;
+  });
+}
+
 export function startWipe(theme: Theme, sync: () => void, release: () => void) {
   const root = document.documentElement;
-  let animation: Animation | undefined;
-  let active = true;
-  const transition = document.startViewTransition(() => {
-    if (!active) return;
-    root.dataset.theme = theme;
-    sync();
-  });
-  root.dataset.intent = theme;
-
-  // Chromium can retarget a real pointer click to the snapshot root.
-  // Only relay a missed, unmodified activation inside a live header or portfolio control.
-  function hitControl(event: MouseEvent) {
-    if (
-      event.target !== root ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    )
-      return;
-    for (const control of document.querySelectorAll<HTMLElement>(
-      "#top a, #top button, #work button, #work a",
-    )) {
-      const { left, top, right, bottom, width } =
-        control.getBoundingClientRect();
-      if (
-        width &&
-        event.clientX >= left &&
-        event.clientX < right &&
-        event.clientY >= top &&
-        event.clientY < bottom
-      ) {
-        if (!control.matches(".themeButton")) finish();
-        control.focus({ preventScroll: true });
-        control.click();
-        return;
-      }
-    }
-  }
-  root.addEventListener("click", hitControl);
-
+  const host = document.createElement("div");
+  host.dataset.wipe = "";
+  host.inert = true;
+  host.setAttribute("aria-hidden", "true");
+  host.style.cssText =
+    "position:fixed;inset:0;overflow:clip;contain:strict;pointer-events:none;z-index:2147483647";
+  const events = new AbortController();
+  const signal = events.signal;
+  const x = scrollX,
+    y = scrollY;
+  let animation: Animation;
   function finish() {
-    if (!active) return;
-    active = false;
-    root.removeEventListener("click", hitControl);
-    root.dataset.theme = root.dataset.intent;
+    if (signal.aborted) return;
+    events.abort();
+    root.dataset.theme = root.dataset.intent ?? theme;
     delete root.dataset.intent;
-    transition.skipTransition();
+    host.remove();
     animation?.cancel();
     release();
     sync();
   }
-
-  transition.ready
-    .then(() => {
-      if (!active) return;
-      animation = root.animate(edgeFrames(theme === "light"), {
-        id: "hero-wipe",
-        duration: 900,
-        easing: "cubic-bezier(.37,.04,.63,.96)",
-        pseudoElement: "::view-transition-new(root)",
-        fill: "both",
+  try {
+    present(host, theme, x, y);
+    // Preview decoding remains owned by the live application. Retire the
+    // captured layout if its displayed artwork changes during the wipe.
+    const preview = document.querySelector(".previewFrame");
+    if (preview) {
+      const observer = new MutationObserver(finish);
+      observer.observe(preview, {
+        attributeFilter: ["data-status", "data-request"],
       });
-      animation.onfinish = finish;
-    })
-    .catch(finish);
-  transition.finished.then(finish, finish);
+      signal.addEventListener("abort", () => observer.disconnect(), {
+        once: true,
+      });
+    }
+    root.dataset.intent = theme;
+    animation = host.animate(edgeFrames(theme === "light"), {
+      id: "hero-wipe",
+      duration: 900,
+      easing: "cubic-bezier(.37,.04,.63,.96)",
+      fill: "both",
+    });
+    for (const name of ["finish", "cancel"])
+      animation.addEventListener(name, finish, { signal });
+    for (const name of ["resize", "orientationchange", "pagehide", "popstate"])
+      window.addEventListener(name, finish, { signal });
+    for (const name of ["resize", "scroll"])
+      visualViewport?.addEventListener(name, finish, { signal });
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (x !== scrollX || y !== scrollY) finish();
+      },
+      { signal },
+    );
+    document.addEventListener("visibilitychange", finish, { signal });
+    matchMedia("(prefers-reduced-motion: reduce)").addEventListener(
+      "change",
+      finish,
+      { signal },
+    );
+    for (const name of ["click", "input", "focusin"])
+      document.addEventListener(
+        name,
+        (e) => {
+          if (!(
+            e.target instanceof Element && e.target.closest(".themeButton")
+          ))
+            finish();
+        },
+        { capture: true, signal },
+      );
+  } catch (error) {
+    finish();
+    throw error;
+  }
   return {
     get active() {
-      return active;
+      return !signal.aborted;
     },
     finish,
     reverse(next: Theme) {
       root.dataset.intent = next;
-      if (!animation || animation.playState === "finished") return finish();
+      if (animation.playState === "finished") return finish();
       animation.updatePlaybackRate(next === theme ? 1 : -1);
     },
   };
