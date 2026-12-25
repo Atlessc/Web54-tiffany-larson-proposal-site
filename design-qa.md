@@ -32,3 +32,11 @@ All pairs use the reference on the left and installed Chrome on the right at one
 - Review limits include physical devices, native Safari, assistive technology and subjective approval of the five new lettering treatments. No unresolved visual blocker was found in the compared states.
 
 final result: passed
+
+# R05 visual QA
+
+See the [About review report](docs/R05-ABOUT.md) for the implementation, responsive checks, known differences and removal steps. The local [comparison viewer](reports/R05/index.html) opens the supplied designs beside the installed Chrome captures. It also includes the 390px layouts and sampled theme transitions. The source PNGs and browser evidence stay in the ignored reports directory.
+
+# R05.1 About motion and detail review
+
+The [refinement report](docs/R05.1-ABOUT.md) covers all six concept pairs, interruption handling, print selection, presentation controls, measurements and removal. The [R05.1 viewer](reports/R05.1/index.html) compares native details, the original references and the R05 baseline. Choose Motion study or Theme wipe to step through captured frames.

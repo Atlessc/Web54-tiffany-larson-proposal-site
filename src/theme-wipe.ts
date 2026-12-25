@@ -232,7 +232,8 @@ export function startWipe(theme: Theme, sync: () => void, release: () => void) {
         name,
         (e) => {
           if (!(
-            e.target instanceof Element && e.target.closest(".themeButton")
+            e.target instanceof Element &&
+            e.target.closest(".themeButton,[data-theme-toggle]")
           ))
             finish();
         },

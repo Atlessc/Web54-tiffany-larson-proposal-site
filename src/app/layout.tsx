@@ -56,9 +56,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <Mark id="talk" label="Let’s talk" />
               <Arrow />
             </Link>
-            <a href="#top">
+            <Link href="#top" prefetch={false}>
               Back to top <Mark id="outbound" />
-            </a>
+            </Link>
           </footer>
         </div>
       </body>

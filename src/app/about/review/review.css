@@ -1,0 +1,233 @@
+html:has(.about-review) {
+  --review-height: calc(62px + env(safe-area-inset-top));
+  scroll-padding-top: calc(var(--review-height) + 12px);
+}
+html:has(.about-review[data-clean="true"]) {
+  scroll-padding-top: 0;
+}
+body:has(.about-review[data-clean="false"]) #top {
+  margin-top: var(--review-height);
+}
+body:has(.about-review) .skip:focus {
+  z-index: 9;
+  top: var(--review-height);
+}
+.about-review {
+  overflow: clip;
+  overflow-anchor: none;
+}
+.r05-toolbar {
+  --slide: cubic-bezier(0.22, 0.75, 0.2, 1);
+  position: fixed;
+  z-index: 6;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr clamp(480px, 46vw, 590px) 1fr;
+  align-items: center;
+  padding: env(safe-area-inset-top) 2.4vw 0;
+  height: var(--review-height);
+  background: #180e20;
+  color: #fff3df;
+  border-bottom: 1px solid #d79fe645;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  transition: translate 0.35s var(--slide);
+}
+.r05-toolbar > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition:
+    opacity 0.23s ease 0.08s,
+    translate 0.31s var(--slide) 0.04s;
+}
+[data-clean="true"] .r05-toolbar {
+  translate: 0 -102%;
+  pointer-events: none;
+}
+[data-clean="true"] .r05-toolbar > div:not([role]) {
+  opacity: 0;
+  translate: 0 -4px;
+  transition-delay: 0s;
+}
+.r05-toolbar small {
+  color: #dba8ef;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  padding: 4px 6px;
+  background: #c993e018;
+  border-radius: 4px;
+}
+.r05-toolbar > div:last-child {
+  justify-self: end;
+  gap: 8px;
+}
+.r05-toolbar button,
+.selection b {
+  justify-content: center;
+  font-weight: 650;
+  font-size: 13.5px;
+  letter-spacing: -0.018em;
+  padding: 0 10px;
+  min-width: 44px;
+  border-radius: 8px;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    transform 0.17s;
+}
+.r05-toolbar button:active {
+  transform: scale(0.98);
+}
+.r05-toolbar button:focus-visible {
+  outline: 2px solid #d1a3f7;
+  outline-offset: 2px;
+}
+.r05-toolbar [role="tablist"] {
+  position: relative;
+  isolation: isolate;
+  background: #302437;
+  border-radius: 11px;
+  gap: 0;
+  box-shadow:
+    inset 0 0 0 1px #d4aeeb22,
+    0 1px 2px #10091633;
+}
+.r05-toolbar [role="tab"],
+.selection b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 25%;
+  padding: 0;
+  text-transform: capitalize;
+}
+.r05-toolbar [role="tab"] {
+  color: #f4e8dc;
+}
+/* The ink and lime move through one aperture. Labels stay aligned even
+   when an interrupted long jump reverses over an intermediate tab. */
+.r05-toolbar .selection {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(#deff54, #d0fb33);
+  color: #1b1023;
+  transition: clip-path 0.36s cubic-bezier(0.26, 0.78, 0.2, 1);
+}
+.r05-toolbar span {
+  opacity: 0.82;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+}
+.r05-toolbar [data-theme-toggle] svg {
+  transition: rotate 0.65s var(--slide);
+  color: #d9aff1;
+}
+html:is([data-intent="light"], [data-theme="light"]:not([data-intent]))
+  .r05-toolbar
+  [data-theme-toggle]
+  svg {
+  rotate: 180deg;
+}
+.r05-toolbar .present-action {
+  gap: 9px;
+  background: #fff3df09;
+  box-shadow: inset 0 0 0 1px #ead0ff33;
+}
+.r05-toolbar .present-action svg {
+  overflow: visible;
+  color: #e4b2fc;
+}
+.r05-toolbar button path {
+  transition: translate 0.25s var(--slide);
+}
+@media (hover: hover) and (pointer: fine) {
+  .r05-toolbar button:hover {
+    background: #cb96f523;
+    color: white;
+  }
+  .r05-toolbar button:hover path:nth-child(1) {
+    translate: -1.5px -1.5px;
+  }
+  .r05-toolbar button:hover path:nth-child(2) {
+    translate: 1.5px -1.5px;
+  }
+  .r05-toolbar button:hover path:nth-child(3) {
+    translate: 1.5px 1.5px;
+  }
+  .r05-toolbar button:hover path:nth-child(4) {
+    translate: -1.5px 1.5px;
+  }
+  .r05-toolbar button[data-theme-toggle]:hover path {
+    translate: none;
+  }
+}
+#about-design:focus-visible {
+  outline-offset: -4px;
+}
+.restore-review {
+  position: fixed;
+  top: env(safe-area-inset-top);
+  left: 50%;
+  translate: -50% -120%;
+  z-index: 6;
+  font-size: 12px;
+  color: #fff3df;
+  background: #20122a;
+  border-radius: 0 0 8px 8px;
+  padding: 0 14px;
+}
+.restore-review:focus-visible {
+  translate: -50% 0;
+}
+@media (any-pointer: coarse) {
+  .restore-review {
+    translate: -50% 0;
+  }
+}
+@media (max-width: 815px) {
+  html:has(.about-review) {
+    --review-height: calc(96px + env(safe-area-inset-top));
+  }
+  .r05-toolbar {
+    grid-template: 44px 44px / 1fr auto;
+    padding-inline: 2.5vw;
+  }
+  .r05-toolbar [role="tablist"] {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+  .r05-toolbar > div:first-child {
+    padding-left: 6px;
+    gap: 6px;
+  }
+  .r05-toolbar > div:last-child {
+    gap: 2px;
+  }
+  .r05-toolbar .present-action {
+    background: none;
+    box-shadow: none;
+  }
+  .r05-toolbar span {
+    display: none;
+  }
+  .r05-toolbar [role="tab"],
+  .selection b {
+    font-size: clamp(11px, 3.3vw, 14px);
+  }
+  .r05-toolbar .selection {
+    transition-duration: 0.31s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r05-toolbar,
+  .r05-toolbar * {
+    transition: none !important;
+    transform: none !important;
+  }
+}

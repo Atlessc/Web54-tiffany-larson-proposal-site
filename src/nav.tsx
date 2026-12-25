@@ -107,7 +107,7 @@ export function Nav() {
               </span>
             </>
           ) : (
-            <Signature eager={path.startsWith("/home/")} />
+            <Signature eager={path.startsWith("/home/") || path === "/about"} />
           )}
         </Link>
         <nav>
