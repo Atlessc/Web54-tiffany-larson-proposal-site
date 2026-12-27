@@ -5,3 +5,7 @@ Use npm run verify for generation, inventory, lint, types, Vitest, production bu
 See reports/verification.txt, axe.txt, build.txt, install.txt, dependencies.txt, audit-full.txt and toolchain.txt. reports/review contains Chromium captures. reports/lighthouse.json is a mobile lab run of the production homepage. Run npx lighthouse http://127.0.0.1:4154/ --chrome-flags="--headless" --output=json --output-path=reports/lighthouse.json against npm start to repeat. Index blocking affects SEO. No field INP or deployed measurements are available.
 
 The full npm audit includes transitive Cheerio and SVGO parser findings. These tools process known sources in development. Avoid arbitrary inputs and review patched releases before updating. npm proposed a breaking forced change. ESLint 9 matches Next’s bundled plugin peers but is deprecated. Recheck plugin support for ESLint 10 before upgrading.
+
+Source archives created with `git archive` omit historical QA images and videos under `reports/`. Use a Git checkout to inspect those captures. The application artwork in `public/` stays in both.
+
+To exercise the About concept transitions, run `ABOUT_REVIEW=true npm run build` followed by `ABOUT_REVIEW=true npm run test:e2e -- about-motion`. Rebuild with `npm run build` for the public fallback.

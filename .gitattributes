@@ -1,0 +1,4 @@
+# Preserve QA captures in checkouts while keeping source archives lightweight.
+reports/**/*.jpg export-ignore
+reports/**/*.png export-ignore
+reports/**/*.mp4 export-ignore
