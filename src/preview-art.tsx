@@ -15,6 +15,11 @@ export function PreviewArt({ index }: { index: number }) {
       '[data-cover="' + index + '"]',
     )!;
     const image = layer.querySelector("img")!;
+    // Reversing a pending request reuses the already-visible keyed layer.
+    if (lastReady.current === index && image.complete && image.naturalWidth) {
+      frame.dataset.status = "ready";
+      return;
+    }
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let active = true,
       started = false,

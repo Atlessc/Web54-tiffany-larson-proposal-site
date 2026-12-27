@@ -265,3 +265,27 @@ test.describe("Composited viewport", () => {
     }
   });
 });
+
+test("returning to the visible cover never hides it for another decode", async ({
+  page,
+}) => {
+  await index(page);
+  await verify(page, 0);
+  const frame = page.locator(".previewFrame");
+  await frame.locator("img").evaluate((img: HTMLImageElement) => {
+    img.decode = () => new Promise<void>(() => {});
+  });
+  await page.route("**/_next/image**", (route) =>
+    decodeURIComponent(route.request().url()).includes("stonecrop/cover")
+      ? new Promise<void>(() => {})
+      : route.continue(),
+  );
+  const rows = page.locator(".rows a");
+  await rows.nth(1).focus();
+  await expect(frame).toHaveAttribute("data-status", "loading");
+  await rows.first().focus();
+  await expect(frame).toHaveAttribute("data-status", "ready", {
+    timeout: 1500,
+  });
+  await expect(frame.locator("[data-cover]")).toHaveCSS("clip-path", "none");
+});
