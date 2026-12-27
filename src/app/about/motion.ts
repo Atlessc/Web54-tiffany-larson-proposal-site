@@ -28,6 +28,13 @@ export const brush: Keyframe[] = [
     "% 110%, -12% 110%)",
 }));
 
+// An inset cannot interpolate continuously to the default clip-path of none.
+export function poseFrames(pose: Keyframe | Keyframe[]) {
+  return Array.isArray(pose)
+    ? pose
+    : [pose, pose.clipPath ? { clipPath: "inset(0)" } : {}];
+}
+
 export function useAssembly(root: RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
     const page = root.current;
@@ -44,18 +51,13 @@ export function useAssembly(root: RefObject<HTMLElement | null>) {
         stagger = 0,
       ) {
         section.querySelectorAll(selector).forEach((el, i) => {
-          const a = el.animate(
-            Array.isArray(from)
-              ? from
-              : [from, from.clipPath ? { clipPath: "inset(0)" } : {}],
-            {
-              id: "about-assembly",
-              duration,
-              delay: delay + i * stagger,
-              fill: "backwards",
-              easing: "cubic-bezier(.2,.74,.23,1)",
-            },
-          );
+          const a = el.animate(poseFrames(from), {
+            id: "about-assembly",
+            duration,
+            delay: delay + i * stagger,
+            fill: "backwards",
+            easing: "cubic-bezier(.2,.74,.23,1)",
+          });
           running.add(a);
           a.onfinish = () => running.delete(a);
         });

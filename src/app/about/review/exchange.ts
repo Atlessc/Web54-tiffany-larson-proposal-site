@@ -1,5 +1,5 @@
 import type { Concept } from "../concepts";
-import { brush, reduced } from "../motion";
+import { brush, poseFrames, reduced } from "../motion";
 
 // Matching treatments do not participate in the exit or entrance. React
 // keeps their existing nodes, including the print deck and its focus.
@@ -84,7 +84,7 @@ function stage(
     stagger = 0,
   ) {
     visible[index]?.querySelectorAll(selector).forEach((el, i) => {
-      const frames = Array.isArray(pose) ? pose : [pose, {}];
+      const frames = poseFrames(pose);
       // Keep explicit pen-lift offsets monotonic on the return stroke.
       const reversed = () =>
         [...frames]
@@ -154,7 +154,9 @@ function stage(
       run(
         0,
         ".editor-photo img",
-        other[0] === "cutout" ? retract : { opacity: 0.3, translate: "0 12px" },
+        other[0] === "cutout"
+          ? retract
+          : { ...retract, opacity: 0.3, translate: "0 12px" },
       );
     }
   }
