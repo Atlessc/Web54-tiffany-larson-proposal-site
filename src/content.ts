@@ -1,4 +1,9 @@
 export const instagram = "https://www.instagram.com/tiffanydotpng/";
+export function projectImage(slug: string, index?: number) {
+  const file = index === undefined ? "cover" : String(index).padStart(2, "0");
+  return `/images/projects/${slug}/${file}.webp`;
+}
+
 export const projects = [
   [
     "meximodo",
@@ -71,7 +76,7 @@ export const projects = [
   labels: labels.split("|"),
   number: "0" + (i + 1),
   path: "/home/" + slug,
-  cover: "/images/projects/" + slug + "/cover.webp",
+  cover: projectImage(slug),
   title:
     [
       "Meximodo Restaurant Branding",

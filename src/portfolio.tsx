@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSyncExternalStore, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Arrow, Mark } from "./brand";
-import { projects } from "./content";
+import { projectImage, projects } from "./content";
 import { event } from "./events";
 import { Details, Drawing, Print } from "./pinboard";
 import {
@@ -35,11 +35,14 @@ function Preview({ i, select }: { i: number; select: (j: number) => void }) {
         </span>
         <button
           aria-label="Previous preview"
-          onClick={() => select((i + 5) % 6)}
+          onClick={() => select((i + projects.length - 1) % projects.length)}
         >
           <Arrow back />
         </button>
-        <button aria-label="Next preview" onClick={() => select((i + 1) % 6)}>
+        <button
+          aria-label="Next preview"
+          onClick={() => select((i + 1) % projects.length)}
+        >
           <Arrow />
         </button>
         <Link href={p.path} onNavigate={() => remember(i)}>
@@ -51,7 +54,7 @@ function Preview({ i, select }: { i: number; select: (j: number) => void }) {
           {(i ? [0, 1, 2] : [1, 2, 5]).map((n) => (
             <Image
               key={n}
-              src={p.cover.replace("cover", "0" + n)}
+              src={projectImage(p.slug, n)}
               width={250}
               height={160}
               sizes="16vw"

@@ -11,7 +11,7 @@ import { reduced } from "./motion";
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow, Mark } from "@/brand";
-import { projects } from "@/content";
+import { projectImage, projects } from "@/content";
 import { finishWipe } from "@/hero-swap";
 import { Smile } from "@/project-art";
 import { Ink, NoteArrow, Swipe } from "./art";
@@ -21,12 +21,7 @@ function print(slug: string, index: number) {
   return {
     title: project.name,
     href: project.path,
-    src:
-      "/images/projects/" +
-      slug +
-      "/" +
-      String(index).padStart(2, "0") +
-      ".webp",
+    src: projectImage(slug, index),
     alt: project.labels[index],
   };
 }

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Mark } from "./brand";
-import { projects } from "./content";
+import { projectImage, projects } from "./content";
 
 // Small seeded offsets preserve registration across renders and themes.
 function tornEdge(seed: number) {
@@ -59,7 +59,7 @@ export function Drawing() {
 }
 export function Print({ index }: { index: number }) {
   const p = projects[index],
-    src = index < 2 ? p.cover.replace("cover", index ? "01" : "12") : p.cover;
+    src = index < 2 ? projectImage(p.slug, index ? 1 : 12) : p.cover;
   return (
     <span className="boardArt" aria-hidden>
       <span className="stockPiece" />
