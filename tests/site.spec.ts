@@ -14,7 +14,7 @@ const shot = async (p: Page, name: string, fullPage = false) => {
   });
   await p.waitForTimeout(650);
   await p.screenshot({
-    path: "reports/review/" + name + ".png",
+    path: "reports/review/latest/" + name + ".png",
     fullPage,
     animations: "disabled",
   });
